@@ -392,6 +392,12 @@ function wmInfo(id){const nd=NODE(id);if(!nd)return'';const s=nd.def,cur=G.stage
 function wmFit(){const cv=$('wmc');if(!cv||!VIEW)return;const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;VIEW.d=d}
 function wmZ(f){if(!VIEW)return;VIEW.z=Math.max(VIEW.zb*.6,Math.min(VIEW.zb*4,VIEW.z*f));wmDraw()}
 function wmCenter(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,nd=NODE(G.node)||CHNODES(G.stage)[0],p=[nd.x,nd.y];VIEW.x=p[0]*S-cv.clientWidth/2/VIEW.z;VIEW.y=p[1]*S-cv.clientHeight/2/VIEW.z;wmDraw()}
+const CMDIMG={};
+function cmdImg(id){if(!SPRK[id]||!SPRT[SPRK[id]])return null;if(!CMDIMG[id]){const im=new Image();im.src=SPRT[SPRK[id]];CMDIMG[id]=im}return CMDIMG[id]}
+function cmdBtn(){const h=hero(G.party[0])||HEROES[0];return (SPRK[h.id]&&SPRT[SPRK[h.id]])?'<img src="'+SPRT[SPRK[h.id]]+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:block">':(h.ic||'🧭')}
+function drawCmd(cx,x,y){const h=hero(G.party[0])||HEROES[0],im=cmdImg(h.id),r=52;
+ if(im&&im.complete&&im.naturalWidth){cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(r*2/iw,r*2/ih);cx.drawImage(im,x-iw*sc/2,y-ih*sc/2,iw*sc,ih*sc);cx.restore();cx.beginPath();cx.arc(x,y,r,0,7);cx.strokeStyle='#f0c35a';cx.lineWidth=6;cx.stroke()}
+ else{cx.font='96px serif';cx.textAlign='center';cx.fillText(h.ic||'🧭',x,y+34)}}
 function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;const cx=cv.getContext('2d'),d=VIEW.d,z=VIEW.z,S=WWD/100,W=cv.clientWidth,H=cv.clientHeight,cur=G.stage;
  cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#0a2034';cx.fillRect(0,0,cv.width,cv.height);
  cx.setTransform(d*z,0,0,d*z,-VIEW.x*d*z,-VIEW.y*d*z);
@@ -415,7 +421,7 @@ function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;const cx=cv.ge
   cx.fillStyle='#1a1208';cx.font='bold 56px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(n.ch+1),x,y+2);cx.textBaseline='alphabetic';
   if(z>VIEW.zb*1.2||st==='cur'||st==='choice'){cx.font='italic 46px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+r+60);cx.shadowBlur=0}
  });
- const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];cx.font='110px serif';cx.textAlign='center';cx.fillText('🧵',pm.x*S,pm.y*S-96);
+ const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];drawCmd(cx,pm.x*S,pm.y*S-150);
  cx.setTransform(d,0,0,d,0,0);
  const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
 }
@@ -424,7 +430,7 @@ function worldMap5(sel){musMood('calm');
  const cur=G.stage;if(sel==null)sel=nodeChosen()?G.node:CHNODES(cur)[0].id;
  app.innerHTML=`<div class="wvs"><div class="wvt"><span>Chương ${cur+1}/12 · ${G.al?FAC[G.al]:'Chưa liên minh'}</span><span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span><span>🧵 ${THN[domTh()][0]} ${(G.th||{})[domTh()]||0}</span></div>
  <canvas id="wmc"></canvas>
- <div class="wvz"><button class="pri" onclick="wmZ(1.25)">+</button><button onclick="wmZ(.8)">−</button><button onclick="wmCenter()">🧵</button></div>
+ <div class="wvz"><button class="pri" onclick="wmZ(1.25)">+</button><button onclick="wmZ(.8)">−</button><button onclick="wmCenter()">${cmdBtn()}</button></div>
  <div class="wvb" id="wvb">${wmInfo(sel)}</div>
  <div class="wvn"><button data-a="bag">🎒 Túi</button><button data-a="roster">🛡️ Tướng</button><button data-a="lib">Thư viện</button><button data-a="menu">Menu</button></div></div>`;
  const cv=$('wmc');if(!cv)return;
@@ -521,7 +527,7 @@ const OPEN=[['Thư Từ Chim Sẻ','Một con chim sẻ đáp xuống vai {n}, c
 ['Mảnh Bản Đồ Rách','Một lữ khách hấp hối trao cho {n} nửa tấm bản đồ: "Nửa còn lại ở làng Sông Tro, nếu làng còn." Rồi ông ngừng thở.'],
 ['Lời Hứa Cũ','{n} từng hứa với một người bạn sẽ quay lại làng Sông Tro vào mùa này. Khi tới nơi, họ thấy khói và nhớ ra mình đã đến muộn bao nhiêu năm.'],
 ['Giấc Mơ Không Tên','Đêm nào {n} cũng mơ thấy năm người đứng dưới một ngọn đèn sao, và mỗi lần chỉ nhớ được bốn gương mặt. Sáng nay, giấc mơ chỉ về phía Sông Tro.']];
-const newG=()=>{const ids=HEROES.map(h=>h.id).sort(()=>Math.random()-.5).slice(0,4);return{stage:0,node:'n0',path:['n0'],th:{r:0,b:0,p:0,g:0},thHist:{},lastTh:null,owned:ids.slice(),party:ids.slice(),fav:0,lvl:{},dr:null,drMet:{},picked:'',hist:{},al:null,run:{o:Math.floor(Math.random()*OPEN.length),sw:[Math.random()<.5,Math.random()<.5]}}};
+const newG=()=>{const ids=HEROES.map(h=>h.id).sort(()=>Math.random()-.5).slice(0,4);return{stage:0,node:'n0',path:['n0'],th:{r:0,b:0,p:0,g:0},thHist:{},lastTh:null,owned:ids.slice(),party:ids.slice(),fav:0,lvl:{},dr:null,drMet:{},drEgg:null,picked:'',hist:{},al:null,run:{o:Math.floor(Math.random()*OPEN.length),sw:[Math.random()<.5,Math.random()<.5]}}};
 function intro(){musMood('calm');const o=OPEN[(G.run&&G.run.o)||0],f=hero(G.party[0]);app.innerHTML=`<div class="box"><h3>${o[0]}</h3><p>${o[1].replace('{n}',f.n)}</p><p><b>Đồng hành:</b> ${G.party.map(id=>hero(id).ic+' '+hero(id).n).join(', ')}</p><div class="row"><button class="pri" data-a="go">Lên đường</button></div></div>`}
 const save=()=>{try{localStorage.setItem('vael',JSON.stringify(G))}catch(e){}};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem('vael'));return d&&d.owned?d:null}catch(e){return null}};
@@ -560,7 +566,8 @@ function menu(){musMood('calm');
  <p>• Dệt Chỉ: hai người đứng cạnh nhau (ô 1-2 và ô 3-4) nhận khiên chung đầu mỗi vòng.</p>
  <p>• Đồng đội: mỗi người gia nhập vào một thời điểm cố định của cốt truyện. Một số người chỉ đi theo nếu bạn chọn đúng, và tướng cùng phe với liên minh của bạn gia nhập với +1 cấp. Người đã lỡ có thể gặp lại ở các vùng sau nếu Lòng Dân từ +1 trở lên.</p>
  <p>• Lòng Dân: lựa chọn ở mỗi vùng thay đổi lòng dân. Lòng dân cao giúp cả đội mạnh hơn, thấp thì yếu đi.</p>
- <p>• Chỉ Định Mệnh: mỗi lựa chọn dệt 1 sợi chỉ — 🔴 Đỏ chiến tranh, 🔵 Xanh lòng dân, 🟣 Tím bí mật, 🟡 Vàng rồng. Chỉ trội quyết định kết cục và ý nghĩa cú lật cuối cùng.</p></div>`;
+ <p>• Chỉ Định Mệnh: mỗi lựa chọn dệt 1 sợi chỉ — 🔴 Đỏ chiến tranh, 🔵 Xanh lòng dân, 🟣 Tím bí mật, 🟡 Vàng rồng. Chỉ trội quyết định kết cục và ý nghĩa cú lật cuối cùng.</p>
+ <p>• Sinh tử: thua 1 trận là hành trình kết thúc, quay lại từ đầu — chỉ giữ lại trang bị và trứng rồng (trứng nở sau 1 trận thắng ở hành trình mới).</p></div>`;
 }
 
 /* Nhánh Rừng Tiên Đen: rẽ ở vùng 6 (Hồ Long Tĩnh), 6 vùng, xong quay lại đúng stage đã rẽ */
@@ -576,7 +583,7 @@ function storyMap(){
  if(!picked)h+=`<div class="row">${s.c.map((c,i)=>`<button data-a="ch" data-i="${i}">${c[0]}</button>`).join('')}</div>`;
  else h+=`<p><i>${inBr?(G.brHist[G.br]||''):G.hist[G.node]||''}</i></p>`;
  if(!inBr&&curS().t==='Hồ Long Tĩnh'&&!G.brDone)h+=`<div class="box"><b>🌑 Rừng Tiên Đen</b><p>Phía tây thung lũng, một khu rừng đen kịt chắn ngang đường — cây cối đen như than, không một tia sáng lọt qua. Có người nói Đen Tiên ẩn trong đó, và có thứ gì đó trong rừng đang gọi tên bạn.</p><div class="row"><button data-a="branch">🌑 Rẽ vào Rừng Tiên Đen</button></div></div>`;
- h+=G.dr?`<div class="box"><b>🐉 Rồng đồng hành: ${E[G.dr.id].n}</b> · Lv${drLv(G.dr)} · <small>${E[G.dr.id].el} · ra trận cùng đội</small> <button data-a="dragon">Xem rồng</button></div>`:`<div class="box"><small>🐉 Chưa có rồng đồng hành — gặp rồng trên đường (15%/trận) rồi thuần hóa nó. <button data-a="dragon">Xem</button></small></div>`;
+ h+=G.dr?`<div class="box"><b>🐉 Rồng đồng hành: ${E[G.dr.id].n}</b> · Lv${drLv(G.dr)} · <small>${E[G.dr.id].el} · ra trận cùng đội</small> <button data-a="dragon">Xem rồng</button></div>`:G.drEgg?`<div class="box"><small>🥚 Trứng rồng: <b>${E[G.drEgg.id].n}</b> — thắng 1 trận để nở. <button data-a="dragon">Xem</button></small></div>`:`<div class="box"><small>🐉 Chưa có rồng đồng hành — gặp rồng trên đường (15%/trận) rồi thuần hóa nó. <button data-a="dragon">Xem</button></small></div>`;
  h+=`<div class="box"><b>Đội hình ra trận (tối đa 4)</b><div class="pt-grid">${G.owned.map(id=>{const x=hero(id),on=G.party.includes(id);return `<button data-a="pt" data-i="${id}" class="pt-cell ${on?'sel pri':''}">${(SPRK[id]&&SPRT[SPRK[id]])?`<img class="pt-ic" src="${SPRT[SPRK[id]]}" alt="">`:x.ic}${on?'<b class="pt-ck">✓</b>':''}<span class="pt-nm">${x.n.split(' ')[0]}</span></button>`}).join('')}</div></div>`;
  h+=`<div class="row"><button class="pri" data-a="fight" ${picked&&G.party.length?'':'disabled'}>⚔️ Vào trận</button><button data-a="roster">🛡️ Tướng</button><button data-a="world">🗺️ Bản đồ</button><button data-a="lib">Thư viện</button><button data-a="menu">Menu</button></div></div>`;
  app.innerHTML=h;
@@ -619,6 +626,7 @@ const DR_SKILL={Viêm:SK('Hỏa Long Tức','🔥','all','dmg',.8,4),Băng:SK('B
 const drSkills=el=>[DR_SKILL[el]].concat(GEN_SK);
 function drStats(id){const e=E[id],lv=G.dr&&G.dr.id===id?drLv(G.dr):1;return{hp:Math.round(e.hp*(.55+.12*(lv-1))),atk:Math.round(e.atk*(.6+.08*(lv-1))*10)/10,def:e.def,spd:e.spd,lv}}
 function dragonScreen(){const d=G.dr;
+ if(!d&&G.drEgg){const eg=G.drEgg,e=E[eg.id];app.innerHTML=`<div class="row"><button data-a="back">Quay lại</button></div><div class="box"><h3>🥚 Trứng rồng: ${e.n}</h3><div style="text-align:center"><img src="${SPRT[e.sprite]}" style="max-height:180px;max-width:100%;opacity:.55"></div><p>Trứng của <b>${e.n}</b> vẫn còn ấm. Thắng 1 trận ở hành trình này, nó sẽ nở và bay theo bạn.</p><p><small>Đã gặp ${Object.keys(G.drMet||{}).length}/20 loài rồng — xem đủ 20 loài trong Thư viện.</small></p></div>`;return}
  if(!d){app.innerHTML=`<div class="row"><button data-a="back">Quay lại</button></div><div class="box"><h3>🐉 Rồng đồng hành</h3><p>Bạn chưa có rồng đồng hành.</p><p>Thỉnh thoảng trên đường đi sẽ gặp rồng (15% mỗi trận). Thắng trận đó, bạn có thể thuần hóa nó thay vì lấy bảo vật.</p><p><small>Đã gặp ${Object.keys(G.drMet||{}).length}/20 loài rồng — xem đủ 20 loài trong Thư viện.</small></p></div>`;return}
  const e=E[d.id],st=drStats(d.id),lv=st.lv,next=lv>=DR_LV_MAX?null:lv*3-(d.xp||0);
  const sks=drSkills(e.el).map(s=>`<div class="box" style="padding:8px;margin:4px 0"><b>${s.ic} ${s.n}</b><br><small>${skDesc(s)}</small></div>`).join('');
@@ -774,12 +782,16 @@ function renderOld(){
  ${panel}`;
 }
 
-function renderResult(){if(B.over==='win'&&!B.xpd){B.xpd=1;xpGain();if(B.hasDr&&G.dr){const lv0=drLv(G.dr);G.dr.xp=(G.dr.xp||0)+1;const lv1=drLv(G.dr);if(lv1>lv0)B.news=(B.news||'')+'<p>🐉 '+E[G.dr.id].n+' lên Lv'+lv1+'!</p>';save()}}
+function dieReset(){const keepGear=G.gear||[],keepEq=G.eq||{},keepDr=G.dr||G.drEgg||null;const ng=newG();ng.gear=keepGear;ng.eq=keepEq;if(keepDr){ng.drEgg={id:keepDr.id,xp:keepDr.xp||0};ng.drMet={};ng.drMet[keepDr.id]=1}G=ng;applyRoute();save()}
+function renderResult(){let dead=null;
+ if(B.over==='lose'&&!B.resetDone){B.resetDone=1;dead={region:curS().t,gear:(G.gear||[]).length,dr:G.dr||G.drEgg||null};dieReset()}
+ if(B.over==='win'&&!B.xpd){B.xpd=1;xpGain();if(B.hasDr&&G.dr){const lv0=drLv(G.dr);G.dr.xp=(G.dr.xp||0)+1;const lv1=drLv(G.dr);if(lv1>lv0)B.news=(B.news||'')+'<p>🐉 '+E[G.dr.id].n+' lên Lv'+lv1+'!</p>';save()}if(G.drEgg&&!G.dr){const eg=G.drEgg;G.dr=eg;G.drEgg=null;B.news=(B.news||'')+'<p>🥚 Trứng rồng đã nở: <b>'+E[eg.id].n+'</b> bay theo bạn từ nay!</p>';save()}}
  const w=B.over==='win';
- app.innerHTML=`<div class="box"><h3>${w?'🏆 Chiến thắng':'💀 Thất bại'} · ${curS().t}</h3>
+ app.innerHTML=`<div class="box"><h3>${w?'🏆 Chiến thắng':'💀 Thất bại'} · ${w?curS().t:(dead?dead.region:curS().t)}</h3>
  ${B.news?'<div class="box">'+B.news+'</div>':''}
  ${w&&B.dragon&&!B.tameDone?'<p>🐉 Con rồng đã gục — thuần hóa nó để nó bay theo bạn, hay lấy bảo vật như mọi khi?</p>':''}
- <div class="row">${w&&B.dragon&&!B.tameDone?'<button class="pri" data-a="tame">🐉 Thuần hóa '+E[B.dragon].n+'</button><button data-a="tame-no">🎁 Lấy bảo vật</button>':(w?'<button class="pri" data-a="win-next">Tiếp tục hành trình</button>':'<button class="pri" data-a="retry">Thử lại</button>')}<button data-a="menu">Menu</button></div></div>`;
+ ${!w&&dead?`<p>Đội của bạn đã ngã xuống tại ${dead.region}. Hành trình này kết thúc — mọi thứ mất hết, chỉ còn lại:</p><p>🎒 <b>${dead.gear} trang bị</b>${dead.dr?` · 🥚 <b>Trứng rồng: ${E[dead.dr.id].n}</b> — thắng 1 trận ở hành trình mới để nở`:' · không có trứng rồng'}</p>`:''}
+ <div class="row">${w&&B.dragon&&!B.tameDone?'<button class="pri" data-a="tame">🐉 Thuần hóa '+E[B.dragon].n+'</button><button data-a="tame-no">🎁 Lấy bảo vật</button>':(w?'<button class="pri" data-a="win-next">Tiếp tục hành trình</button>':'<button class="pri" data-a="die">🔄 Hành trình mới</button>')}<button data-a="menu">Menu</button></div></div>`;
 }
 
 function sweepMissed(done,node){Object.keys(RECRUIT).forEach(nid=>{const r=RECRUIT[nid],nd=NODE(nid);if(nd&&nd.ch<=done&&nid!==node&&!G.owned.includes(r.id)&&!(G.missed||[]).includes(r.id))G.missed=(G.missed||[]).concat([r.id])})}
@@ -939,7 +951,7 @@ app.addEventListener('click',e=>{
   case 'sk':pickSkill(i);break;
   case 'tu':targetUnit(+i);break;
   case 'win-next':afterWin();break;
-  case 'retry':startBattle();break;
+  case 'die':intro();break;
   case 'recruit':recruit(i);break;
   case 'skip':nextScene();break;
   case 'ret':retChoose(t.dataset.i,t.dataset.y==='1');break;

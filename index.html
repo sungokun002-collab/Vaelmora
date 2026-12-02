@@ -173,24 +173,24 @@ tinh:[{t:'Tháp Quan Sát Sao',s:'Đỉnh tháp là nơi các hiền triết cũ
 /* Ban do re nhanh: 12 chuong, moi chuong 2-3 vung, hoi tu o chuong 4/8/12 */
 const NODES=[
 {id:'n0',ch:0,x:14,y:50,def:ST[0]},
-{id:'n1',ch:1,x:20,y:40,def:ST[1]},
-{id:'n2',ch:1,x:20,y:62,def:ROUTE.bac[0]},
-{id:'n3',ch:2,x:27,y:40,def:ST[2]},
-{id:'n4',ch:2,x:27,y:62,def:ROUTE.rung[0]},
+{id:'n1',ch:1,x:20,y:32,def:ST[1]},
+{id:'n2',ch:1,x:20,y:68,def:ROUTE.bac[0]},
+{id:'n3',ch:2,x:27,y:70,def:ST[2]},
+{id:'n4',ch:2,x:27,y:30,def:ROUTE.rung[0]},
 {id:'n5',ch:3,x:34,y:50,def:ST[3]},
-{id:'n6',ch:4,x:41,y:40,def:ST[4]},
-{id:'n7',ch:4,x:41,y:62,def:ST[5]},
-{id:'n8',ch:5,x:48,y:40,def:ST[6]},
-{id:'n9',ch:5,x:48,y:62,def:ROUTE.rung[1]},
-{id:'n10',ch:6,x:55,y:40,def:ST[7]},
-{id:'n11',ch:6,x:55,y:62,def:ROUTE.ham[0]},
+{id:'n6',ch:4,x:41,y:26,def:ST[4]},
+{id:'n7',ch:4,x:41,y:74,def:ST[5]},
+{id:'n8',ch:5,x:48,y:26,def:ST[6]},
+{id:'n9',ch:5,x:48,y:74,def:ROUTE.rung[1]},
+{id:'n10',ch:6,x:55,y:74,def:ST[7]},
+{id:'n11',ch:6,x:55,y:26,def:ROUTE.ham[0]},
 {id:'n12',ch:7,x:62,y:50,def:ST[8]},
-{id:'n13',ch:8,x:69,y:40,def:ST[9]},
-{id:'n14',ch:8,x:69,y:62,def:ROUTE.ham[1]},
-{id:'n15',ch:9,x:76,y:40,def:ST[10]},
-{id:'n16',ch:9,x:76,y:62,def:ROUTE.tinh[0]},
-{id:'n17',ch:10,x:82,y:40,def:ROUTE.tinh[1]},
-{id:'n18',ch:10,x:82,y:62,def:ROUTE.bac[1]},
+{id:'n13',ch:8,x:69,y:28,def:ST[9]},
+{id:'n14',ch:8,x:69,y:72,def:ROUTE.ham[1]},
+{id:'n15',ch:9,x:76,y:70,def:ST[10]},
+{id:'n16',ch:9,x:76,y:30,def:ROUTE.tinh[0]},
+{id:'n17',ch:10,x:82,y:34,def:ROUTE.tinh[1]},
+{id:'n18',ch:10,x:82,y:66,def:ROUTE.bac[1]},
 {id:'n19',ch:11,x:88,y:50,def:ST[11]}
 ];
 const NODE=id=>NODES.find(n=>n.id===id);
@@ -390,7 +390,7 @@ function wmInfo(id){const nd=NODE(id);if(!nd)return'';const s=nd.def,cur=G.stage
  if(nd.ch===cur){if(!ch||id===G.node)return `<b>${s.t}</b><p>${s.s}</p><button class="pri" data-a="stage" data-i="${id}">Vào vùng này</button>`;return `<b>${s.t}</b><p>Bạn đã rẽ hướng khác ở chương này.</p>`}
  return `<b>❔ ${s.t}</b><p>Chưa đến. Bóng tối vẫn bao phủ nơi này.</p>`}
 function wmFit(){const cv=$('wmc');if(!cv||!VIEW)return;const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;VIEW.d=d}
-function wmZ(f){if(!VIEW)return;VIEW.z=Math.max(VIEW.zb*.6,Math.min(VIEW.zb*4,VIEW.z*f));wmDraw()}
+function wmZ(f){if(!VIEW)return;VIEW.z=Math.max(VIEW.zb*.45,Math.min(VIEW.zb*4,VIEW.z*f));wmDraw()}
 function wmCenter(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,nd=NODE(G.node)||CHNODES(G.stage)[0],p=[nd.x,nd.y];VIEW.x=p[0]*S-cv.clientWidth/2/VIEW.z;VIEW.y=p[1]*S-cv.clientHeight/2/VIEW.z;wmDraw()}
 const CMDIMG={};
 function cmdImg(id){if(!SPRK[id]||!SPRT[SPRK[id]])return null;if(!CMDIMG[id]){const im=new Image();im.src=SPRT[SPRK[id]];CMDIMG[id]=im}return CMDIMG[id]}
@@ -484,7 +484,7 @@ function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;if(!SNAPPED)sn
  const path=G.path||[];
  const segCol=(a,b)=>{const i=path.indexOf(a.id);if(i>=0&&path[i+1]===b.id){const th=(G.thHist||{})[a.ch];return th?THCOL[th]:'#f0c35a'}return null};
  cx.strokeStyle='rgba(40,25,10,.6)';cx.lineWidth=14;
- const trail=(a,b)=>{const x1=a.x*S,y1=a.y*S,x2=b.x*S,y2=b.y*S,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=-dy/L,uy=dx/L,ph=(a.id.charCodeAt(1)*7+b.id.charCodeAt(1)*13)%6.283,pts=[];for(let i=0;i<=8;i++){const t=i/8,amp=Math.sin(t*13.8+ph)*22*Math.sin(t*Math.PI);pts.push([x1+dx*t+ux*amp,y1+dy*t+uy*amp])}return pts};
+ const trail=(a,b)=>{const x1=a.x*S,y1=a.y*S,x2=b.x*S,y2=b.y*S,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=-dy/L,uy=dx/L,ph=(a.id.charCodeAt(1)*7+b.id.charCodeAt(1)*13)%6.283,pts=[];for(let i=0;i<=8;i++){const t=i/8,amp=Math.sin(t*13.8+ph)*(18+Math.min(30,L/15))*Math.sin(t*Math.PI);pts.push([x1+dx*t+ux*amp,y1+dy*t+uy*amp])}return pts};
  const strokeTrail=(a,b)=>{const pts=trail(a,b);cx.beginPath();pts.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]))};
  NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{strokeTrail(a,b);cx.stroke()})});
  NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{const c=segCol(a,b);strokeTrail(a,b);
@@ -502,13 +502,22 @@ function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;if(!SNAPPED)sn
   cx.beginPath();cx.arc(x,y,56,0,7);cx.strokeStyle=col;cx.lineWidth=6;cx.stroke();
   cx.beginPath();cx.arc(x+40,y+38,19,0,7);cx.fillStyle=col;cx.fill();cx.strokeStyle='#1a1208';cx.lineWidth=4;cx.stroke();
   cx.fillStyle='#1a1208';cx.font='bold 22px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(n.ch+1),x+40,y+40);cx.textBaseline='alphabetic';
-  if(z>VIEW.zb*1.2||st==='cur'||st==='choice'){cx.font='italic 38px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+84);cx.shadowBlur=0}
+  if(st==='cur'||st==='choice'||n.ch===cur+1){cx.font='italic 38px Georgia, serif';cx.fillStyle=(st==='lock'||n.ch===cur+1)?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+(st==='cur'?84:-84));cx.shadowBlur=0}
  });
  const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];drawCmd(cx,pm.x*S,pm.y*S-112);
  cx.setTransform(d,0,0,d,0,0);
  const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
 }
 function wmLoop(){if(!$('wmc')){VIEW&&(VIEW.loop=false);return}wmDraw();requestAnimationFrame(wmLoop)}
+function wmFitView(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,cur=G.stage;
+ const pts=[NODE(G.node)||CHNODES(cur)[0]];
+ if(cur<11)CHNODES(cur+1).forEach(n=>pts.push(n));
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(n=>{x0=Math.min(x0,n.x*S);x1=Math.max(x1,n.x*S);y0=Math.min(y0,n.y*S);y1=Math.max(y1,n.y*S)});y0-=160;
+ const pad=170,w=Math.max(x1-x0,200)+pad*2,h=Math.max(y1-y0,300)+pad*2;
+ const ovH=((document.querySelector('#wvb')||{}).offsetHeight||0)+((document.querySelector('.wvn')||{}).offsetHeight||0);
+ const visW=cv.clientWidth,visH=Math.max(200,cv.clientHeight-ovH);
+ let z=Math.min(visW/w,visH/h);z=Math.max(VIEW.zb*.45,Math.min(VIEW.zb*1.6,z));
+ VIEW.z=z;VIEW.x=(x0+x1)/2-visW/2/z;VIEW.y=(y0+y1)/2-visH/2/z;wmDraw()}
 function worldMap5(sel){musMood('calm');
  const cur=G.stage;if(sel==null)sel=nodeChosen()?G.node:CHNODES(cur)[0].id;
  app.innerHTML=`<div class="wvs"><div class="wvt"><span>Chương ${cur+1}/12 · ${G.al?FAC[G.al]:'Chưa liên minh'}</span><span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span><span>🧵 ${THN[domTh()][0]} ${(G.th||{})[domTh()]||0}</span></div>
@@ -520,13 +529,13 @@ function worldMap5(sel){musMood('calm');
  if(!VIEW)VIEW={};
  if(!VIEW.zb){wmFit();VIEW.zb=Math.min(cv.clientWidth,cv.clientHeight)/(WWD*.45);VIEW.z=VIEW.zb}
  wmFit();
- if(VIEW.stage!==cur){VIEW.stage=cur;wmCenter()}else wmDraw();
+ if(VIEW.stage!==cur){VIEW.stage=cur;wmFitView()}else wmDraw();
  if(!VIEW.rs){VIEW.rs=1;addEventListener('resize',()=>{wmFit();wmDraw()})}
  let pts=new Map(),start=null,pinch=0;
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});start={x:e.clientX,y:e.clientY};pinch=0};
  cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1){VIEW.x-=(e.clientX-prev.x)/VIEW.z;VIEW.y-=(e.clientY-prev.y)/VIEW.z;wmDraw()}
-  else if(pts.size===2){const [a,b]=[...pts.values()];const dd=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)VIEW.z=Math.max(VIEW.zb*.6,Math.min(VIEW.zb*4,VIEW.z*dd/pinch));pinch=dd;wmDraw()}};
+  else if(pts.size===2){const [a,b]=[...pts.values()];const dd=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)VIEW.z=Math.max(VIEW.zb*.45,Math.min(VIEW.zb*4,VIEW.z*dd/pinch));pinch=dd;wmDraw()}};
  cv.onpointerup=cv.onpointercancel=e=>{const was=pts.size;pts.delete(e.pointerId);
   if(was===1&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<8){
    const r=cv.getBoundingClientRect(),S=WWD/100,wx=(e.clientX-r.left)/VIEW.z+VIEW.x,wy=(e.clientY-r.top)/VIEW.z+VIEW.y;

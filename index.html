@@ -172,26 +172,26 @@ ham:[{t:'Hầm Mỏ Sâu',s:'Đường hầm dẫn xuống mỏ cổ. Vách đá
 tinh:[{t:'Tháp Quan Sát Sao',s:'Đỉnh tháp là nơi các hiền triết cũ đếm sao. Có một ngôi sao vừa tắt.',c:[['Ghi tên ngôi sao tắt',1,'Mirenthal ghi tên ngôi sao vào sổ, như ghi một người bạn.'],['Thử thắp lại nó',-1,'Ngôi sao bùng lên rồi tắt hẳn.']],f:['L2','L3','L2','L4']},{t:'Thư Viện Bị Phong',s:'Sách tự lật trang. Vaela đọc được những dòng chữ về chính đội bạn trong tương lai.',c:[['Đọc tiếp',-1,'Bạn biết kết cục, và cũng biết mình có thể đổi nó.'],['Khép sách lại',1,'Vaela thở phào, nhưng ánh mắt vẫn còn lo.']],f:['L2','L2','L3','L4']}]};
 /* Ban do re nhanh: 12 chuong, moi chuong 2-3 vung, hoi tu o chuong 4/8/12 */
 const NODES=[
-{id:'n0',ch:0,x:8,y:50,def:ST[0]},
-{id:'n1',ch:1,x:15,y:30,def:ST[1]},
-{id:'n2',ch:1,x:15,y:72,def:ROUTE.bac[0]},
-{id:'n3',ch:2,x:23,y:30,def:ST[2]},
-{id:'n4',ch:2,x:23,y:72,def:ROUTE.rung[0]},
-{id:'n5',ch:3,x:31,y:50,def:ST[3]},
-{id:'n6',ch:4,x:39,y:30,def:ST[4]},
-{id:'n7',ch:4,x:39,y:72,def:ST[5]},
-{id:'n8',ch:5,x:47,y:30,def:ST[6]},
-{id:'n9',ch:5,x:47,y:72,def:ROUTE.rung[1]},
-{id:'n10',ch:6,x:55,y:30,def:ST[7]},
-{id:'n11',ch:6,x:55,y:72,def:ROUTE.ham[0]},
-{id:'n12',ch:7,x:63,y:50,def:ST[8]},
-{id:'n13',ch:8,x:71,y:30,def:ST[9]},
-{id:'n14',ch:8,x:71,y:72,def:ROUTE.ham[1]},
-{id:'n15',ch:9,x:79,y:30,def:ST[10]},
-{id:'n16',ch:9,x:79,y:72,def:ROUTE.tinh[0]},
-{id:'n17',ch:10,x:86,y:30,def:ROUTE.tinh[1]},
-{id:'n18',ch:10,x:86,y:72,def:ROUTE.bac[1]},
-{id:'n19',ch:11,x:93,y:50,def:ST[11]}
+{id:'n0',ch:0,x:14,y:50,def:ST[0]},
+{id:'n1',ch:1,x:20,y:40,def:ST[1]},
+{id:'n2',ch:1,x:20,y:62,def:ROUTE.bac[0]},
+{id:'n3',ch:2,x:27,y:40,def:ST[2]},
+{id:'n4',ch:2,x:27,y:62,def:ROUTE.rung[0]},
+{id:'n5',ch:3,x:34,y:50,def:ST[3]},
+{id:'n6',ch:4,x:41,y:40,def:ST[4]},
+{id:'n7',ch:4,x:41,y:62,def:ST[5]},
+{id:'n8',ch:5,x:48,y:40,def:ST[6]},
+{id:'n9',ch:5,x:48,y:62,def:ROUTE.rung[1]},
+{id:'n10',ch:6,x:55,y:40,def:ST[7]},
+{id:'n11',ch:6,x:55,y:62,def:ROUTE.ham[0]},
+{id:'n12',ch:7,x:62,y:50,def:ST[8]},
+{id:'n13',ch:8,x:69,y:40,def:ST[9]},
+{id:'n14',ch:8,x:69,y:62,def:ROUTE.ham[1]},
+{id:'n15',ch:9,x:76,y:40,def:ST[10]},
+{id:'n16',ch:9,x:76,y:62,def:ROUTE.tinh[0]},
+{id:'n17',ch:10,x:82,y:40,def:ROUTE.tinh[1]},
+{id:'n18',ch:10,x:82,y:62,def:ROUTE.bac[1]},
+{id:'n19',ch:11,x:88,y:50,def:ST[11]}
 ];
 const NODE=id=>NODES.find(n=>n.id===id);
 const CHNODES=ch=>NODES.filter(n=>n.ch===ch);
@@ -395,7 +395,7 @@ function wmCenter(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,nd=NO
 const CMDIMG={};
 function cmdImg(id){if(!SPRK[id]||!SPRT[SPRK[id]])return null;if(!CMDIMG[id]){const im=new Image();im.src=SPRT[SPRK[id]];CMDIMG[id]=im}return CMDIMG[id]}
 function cmdBtn(){const h=hero(G.party[0])||HEROES[0];return (SPRK[h.id]&&SPRT[SPRK[h.id]])?'<img src="'+SPRT[SPRK[h.id]]+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:block">':(h.ic||'🧭')}
-function drawCmd(cx,x,y){const h=hero(G.party[0])||HEROES[0],im=cmdImg(h.id),r=52;
+function drawCmd(cx,x,y){const h=hero(G.party[0])||HEROES[0],im=cmdImg(h.id),r=40;
  if(im&&im.complete&&im.naturalWidth){cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(r*2/iw,r*2/ih);cx.drawImage(im,x-iw*sc/2,y-ih*sc/2,iw*sc,ih*sc);cx.restore();cx.beginPath();cx.arc(x,y,r,0,7);cx.strokeStyle='#f0c35a';cx.lineWidth=6;cx.stroke()}
  else{cx.font='96px serif';cx.textAlign='center';cx.fillText(h.ic||'🧭',x,y+34)}}
 function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;const cx=cv.getContext('2d'),d=VIEW.d,z=VIEW.z,S=WWD/100,W=cv.clientWidth,H=cv.clientHeight,cur=G.stage;
@@ -405,23 +405,24 @@ function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;const cx=cv.ge
  cx.lineCap='round';cx.lineJoin='round';
  const path=G.path||[];
  const segCol=(a,b)=>{const i=path.indexOf(a.id);if(i>=0&&path[i+1]===b.id){const th=(G.thHist||{})[a.ch];return th?THCOL[th]:'#f0c35a'}return null};
- cx.strokeStyle='rgba(40,25,10,.6)';cx.lineWidth=20;
- NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{cx.beginPath();cx.moveTo(a.x*S,a.y*S);cx.lineTo(b.x*S,b.y*S);cx.stroke()})});
- NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{const c=segCol(a,b);cx.beginPath();cx.moveTo(a.x*S,a.y*S);cx.lineTo(b.x*S,b.y*S);
-  if(c){cx.setLineDash([]);cx.strokeStyle=c;cx.lineWidth=12;cx.shadowColor=c;cx.shadowBlur=24}
-  else{cx.setLineDash([24,20]);cx.strokeStyle='#e0c890';cx.lineWidth=8;cx.shadowBlur=0}
+ cx.strokeStyle='rgba(40,25,10,.6)';cx.lineWidth=14;
+ const edP=(a,b)=>{const x1=a.x*S,y1=a.y*S,x2=b.x*S,y2=b.y*S,dx=x2-x1,dy=y2-y1;cx.beginPath();cx.moveTo(x1,y1);if(y1!==y2&&CHNODES(a.ch).length>1&&CHNODES(b.ch).length>1){const L=Math.hypot(dx,dy),px=-dy/L*60,py=dx/L*60;cx.quadraticCurveTo((x1+x2)/2+px,(y1+y2)/2+py,x2,y2)}else cx.lineTo(x2,y2)};
+ NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{edP(a,b);cx.stroke()})});
+ NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{const c=segCol(a,b);edP(a,b);
+  if(c){cx.setLineDash([]);cx.strokeStyle=c;cx.lineWidth=9;cx.shadowColor=c;cx.shadowBlur=18}
+  else{cx.setLineDash([18,16]);cx.strokeStyle='#e0c890';cx.lineWidth=6;cx.shadowBlur=0}
   cx.stroke();cx.shadowBlur=0})});
  cx.setLineDash([]);
  if(z>VIEW.zb*1.2){cx.font='italic 70px Georgia, serif';cx.textAlign='center';cx.fillStyle='#f4ead0';cx.shadowColor='#000';cx.shadowBlur=14;MR.forEach(l=>cx.fillText(l[2],l[0]*S,l[1]*S));cx.shadowBlur=0}
  const now=performance.now(),chosen=nodeChosen();
- NODES.forEach(n=>{const x=n.x*S,y=n.y*S,r=n.ch===3||n.ch===7||n.ch===11?60:52;
+ NODES.forEach(n=>{const x=n.x*S,y=n.y*S,r=n.ch===3||n.ch===7||n.ch===11?40:34;
   const st=n.ch<cur?'done':n.ch===cur?(chosen?(n.id===G.node?'cur':'lock'):'choice'):'lock';
-  if(st==='cur'||st==='choice'){const pr=(now%1600)/1600;cx.beginPath();cx.arc(x,y,r+pr*44,0,7);cx.strokeStyle='rgba(240,195,90,'+(1-pr)+')';cx.lineWidth=6;cx.stroke()}
-  cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=st==='done'?'#5fd38d':st==='cur'||st==='choice'?'#f0c35a':'#6b5f48';cx.fill();cx.strokeStyle='#1a1208';cx.lineWidth=7;cx.stroke();
-  cx.fillStyle='#1a1208';cx.font='bold 56px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(n.ch+1),x,y+2);cx.textBaseline='alphabetic';
-  if(z>VIEW.zb*1.2||st==='cur'||st==='choice'){cx.font='italic 46px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+r+60);cx.shadowBlur=0}
+  if(st==='cur'||st==='choice'){const pr=(now%1600)/1600;cx.beginPath();cx.arc(x,y,r+pr*30,0,7);cx.strokeStyle='rgba(240,195,90,'+(1-pr)+')';cx.lineWidth=5;cx.stroke()}
+  cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=st==='done'?'#5fd38d':st==='cur'||st==='choice'?'#f0c35a':'#6b5f48';cx.fill();cx.strokeStyle='#1a1208';cx.lineWidth=5;cx.stroke();
+  cx.fillStyle='#1a1208';cx.font='bold 38px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(n.ch+1),x,y+2);cx.textBaseline='alphabetic';
+  if(z>VIEW.zb*1.2||st==='cur'||st==='choice'){cx.font='italic 38px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+r+44);cx.shadowBlur=0}
  });
- const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];drawCmd(cx,pm.x*S,pm.y*S-150);
+ const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];drawCmd(cx,pm.x*S,pm.y*S-112);
  cx.setTransform(d,0,0,d,0,0);
  const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
 }
@@ -448,7 +449,7 @@ function worldMap5(sel){musMood('calm');
   if(was===1&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<8){
    const r=cv.getBoundingClientRect(),S=WWD/100,wx=(e.clientX-r.left)/VIEW.z+VIEW.x,wy=(e.clientY-r.top)/VIEW.z+VIEW.y;
    let best=null,bd=1e9;NODES.forEach(n=>{const dd=Math.hypot(n.x*S-wx,n.y*S-wy);if(dd<bd){bd=dd;best=n.id}});
-   if(bd<70/VIEW.z){$('wvb').innerHTML=wmInfo(best)}
+   if(bd<55/VIEW.z){$('wvb').innerHTML=wmInfo(best)}
   }
   if(!pts.size)start=null};
  cv.addEventListener('wheel',e=>{e.preventDefault();wmZ(e.deltaY<0?1.1:.9)},{passive:false});

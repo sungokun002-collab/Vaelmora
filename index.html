@@ -170,10 +170,44 @@ bac:[{t:'Cổng Thành Bạc',s:'Con đường vương quốc dẫn tới cổng
 rung:[{t:'Rừng Sương Lạc Lối',s:'Sương dày đến mức không thấy bàn tay. Tiếng gọi tên bạn vọng lên từ những gốc cây cổ thụ.',c:[['Đáp lại tiếng gọi',1,'Một cây già cúi đầu, để lại một nhánh cây phát sáng.'],['Giữ im lặng',0,'Sương tan, nhưng một người trong đội biến mất trong giây lát.']],f:['L4','L4','L1','L3']},{t:'Thác Băng Ngân',s:'Thác băng đứng sừng sững. Sau lớp băng là một cổng đá bị niêm phong.',c:[['Mở cổng',-1,'Cổng mở ra một kho ký ức bị phong ấn, và thứ gì đó cũng thức dậy.'],['Để nguyên cổng',1,'Bạn vượt thác bằng dây leo, an toàn hơn nhưng chậm.']],f:['L4','D2','L4']}],
 ham:[{t:'Hầm Mỏ Sâu',s:'Đường hầm dẫn xuống mỏ cổ. Vách đá có khắc dấu hiệu của Hầm Viêm Đỏ cách đây ba đời.',c:[['Đào theo dấu hiệu',1,'Bạn tìm thấy một mảnh quặng sáng như lửa.'],['Đi theo đường cũ đã mòn',0,'Đường an toàn, nhưng có những người đào trước đã không quay lại.']],f:['L3','L5','L3','L1']},{t:'Lò Rèn Dưới Lòng Đất',s:'Lò rèn cổ vẫn còn hơi nóng. Brokk nhìn lò như nhìn một người bạn cũ đã mất.',c:[['Thắp lại lò',1,'Brokk khóc lần đầu tiên, rồi nắm chặt chiếc búi.'],['Đập tan lò để chặn địch',-1,'Lò vỡ, nhưng đường ra được mở.']],f:['L3','L3','L5']}],
 tinh:[{t:'Tháp Quan Sát Sao',s:'Đỉnh tháp là nơi các hiền triết cũ đếm sao. Có một ngôi sao vừa tắt.',c:[['Ghi tên ngôi sao tắt',1,'Mirenthal ghi tên ngôi sao vào sổ, như ghi một người bạn.'],['Thử thắp lại nó',-1,'Ngôi sao bùng lên rồi tắt hẳn.']],f:['L2','L3','L2','L4']},{t:'Thư Viện Bị Phong',s:'Sách tự lật trang. Vaela đọc được những dòng chữ về chính đội bạn trong tương lai.',c:[['Đọc tiếp',-1,'Bạn biết kết cục, và cũng biết mình có thể đổi nó.'],['Khép sách lại',1,'Vaela thở phào, nhưng ánh mắt vẫn còn lo.']],f:['L2','L2','L3','L4']}]};
+/* Ban do re nhanh: 12 chuong, moi chuong 2-3 vung, hoi tu o chuong 4/8/12 */
+const NODES=[
+{id:'n0',ch:0,x:8,y:50,def:ST[0]},
+{id:'n1',ch:1,x:15,y:30,def:ST[1]},
+{id:'n2',ch:1,x:15,y:72,def:ROUTE.bac[0]},
+{id:'n3',ch:2,x:23,y:30,def:ST[2]},
+{id:'n4',ch:2,x:23,y:72,def:ROUTE.rung[0]},
+{id:'n5',ch:3,x:31,y:50,def:ST[3]},
+{id:'n6',ch:4,x:39,y:30,def:ST[4]},
+{id:'n7',ch:4,x:39,y:72,def:ST[5]},
+{id:'n8',ch:5,x:47,y:30,def:ST[6]},
+{id:'n9',ch:5,x:47,y:72,def:ROUTE.rung[1]},
+{id:'n10',ch:6,x:55,y:30,def:ST[7]},
+{id:'n11',ch:6,x:55,y:72,def:ROUTE.ham[0]},
+{id:'n12',ch:7,x:63,y:50,def:ST[8]},
+{id:'n13',ch:8,x:71,y:30,def:ST[9]},
+{id:'n14',ch:8,x:71,y:72,def:ROUTE.ham[1]},
+{id:'n15',ch:9,x:79,y:30,def:ST[10]},
+{id:'n16',ch:9,x:79,y:72,def:ROUTE.tinh[0]},
+{id:'n17',ch:10,x:86,y:30,def:ROUTE.tinh[1]},
+{id:'n18',ch:10,x:86,y:72,def:ROUTE.bac[1]},
+{id:'n19',ch:11,x:93,y:50,def:ST[11]}
+];
+const NODE=id=>NODES.find(n=>n.id===id);
+const CHNODES=ch=>NODES.filter(n=>n.ch===ch);
+const nodeChosen=()=>{const nd=NODE(G.node);return nd&&nd.ch===G.stage};
 function applyRoute(){try{applyStory()}catch(e){}if(G&&G.al&&ROUTE[G.al]){ST[6]=ROUTE[G.al][0];ST[7]=ROUTE[G.al][1]}}
 const EV=[{t:'Thương Nhân Lưu Lạc',s:'Một thương nhân đề nghị bán bản đồ bí mật với giá hời.',c:[['Mua bản đồ',-1,'Bản đồ dẫn tới một kho lương thảo, nhưng thương nhân đã lừa bạn.'],['Từ chối',1,'Thương nhân cảm ơn và cho bạn một lời khuyên.']]},{t:'Đêm Trên Đường',s:'Đội lạc vào rừng sương. Có tiếng hát vọng lại từ phía trước.',c:[['Đi theo tiếng hát',1,'Đội gặp một người dân bị lạc và đưa họ về.'],['Đóng trại, tránh xa',0,'Đội nghỉ an toàn nhưng không ai ngủ yên.']]},{t:'Cuộc Cãi Vã',s:'Hai thành viên tranh cãi về đường tắt qua đầm lầy hay đường vòng.',c:[['Đi đường tắt',-1,'Nhanh hơn, nhưng một người bị thương.'],['Đi đường vòng',1,'Chậm, nhưng cả đội đều an toàn.']]},{t:'Lá Thư Gửi Nhầm',s:'Một con quạ đưa đến lá thư ghi tên bạn, nhưng nét chữ không phải của ai bạn quen.',c:[['Đọc thư',0,'Thư nhắc đến một người đã chết cách đây rất lâu.'],['Đốt thư',1,'Bạn không biết nó từ đâu, nhưng cảm thấy nhẹ hơn.']]}];
+/* Det Chi Dinh Menh: moi lua chon det 1 soi chi — r:Do chien tranh, b:Xanh long dan, p:Tim bi mat, g:Vang rong */
+const THMAP={'Làng Bên Sông':['b','r'],'Cầu Gỗ Băng Thâm':['g','r'],'Ngọn Lửa Hầm Đá':['b','p'],'Thư Viện Tinh Tú':['p','p'],'Núi Đá Đứng Gác':['b','r'],'Hồ Long Tĩnh':['g','r'],'Đèo Băng Gãy':['g','r'],'Đầm Ma Khói':['p','r'],'Thành Cổ Vương Quốc':['p','r'],'Quân Đoàn Vạn Sắc':['b','r'],'Hầm Vực Lửa':['p','r'],'Đỉnh Ngai Đen':['b','p'],'Cổng Thành Bạc':['p','r'],'Kho Vũ Khí Vương Quốc':['p','r'],'Rừng Sương Lạc Lối':['g','p'],'Thác Băng Ngân':['p','g'],'Hầm Mỏ Sâu':['p','b'],'Lò Rèn Dưới Lòng Đất':['g','r'],'Tháp Quan Sát Sao':['p','g'],'Thư Viện Bị Phong':['p','b'],'Rìa Rừng Đen':['g','r'],'Đường Mòn Tối':['g','r'],'Hồ Nước Đen':['p','r'],'Đền Thờ Cũ':['g','r'],'Vườn Gai Đen':['g','r'],'Ngai Đen':['b','r'],'Thương Nhân Lưu Lạc':['p','b'],'Đêm Trên Đường':['g','b'],'Cuộc Cãi Vã':['r','b'],'Lá Thư Gửi Nhầm':['p','r']};
+[...ST,...Object.values(ROUTE).flat(),...BR,...EV].forEach(r=>{const m=THMAP[r.t];if(m)r.c.forEach((c,i)=>{if(m[i])c[3]=m[i]})});
+const THN={r:['🔴 Đỏ','Chiến tranh'],b:['🔵 Xanh','Lòng dân'],p:['🟣 Tím','Bí mật'],g:['🟡 Vàng','Rồng']};
+const THCOL={r:'#e85a4a',b:'#4aa8e8',p:'#b07fe8',g:'#f0c35a'};
+function weave(th){G.th=G.th||{r:0,b:0,p:0,g:0};if(!th)return;G.th[th]=(G.th[th]||0)+1;G.lastTh=th}
+function domTh(){const th=G.th||{r:0,b:0,p:0,g:0};let best=G.lastTh||'r',bv=th[best]!=null?th[best]:-1;for(const k of ['r','b','p','g'])if(th[k]>bv){bv=th[k];best=k}return best}
+function thLine(){const th=G.th||{r:0,b:0,p:0,g:0};return Object.keys(THN).map(k=>`<span style="color:${THCOL[k]}">${THN[k][0]} ${th[k]||0}</span>`).join(' · ')}
 function eventScreen(){const e=EV[G.ev];app.innerHTML=`<div class="box"><h3>Sự kiện trên đường</h3><b>${e.t}</b><p>${e.s}</p><div class="row">${e.c.map((c,i)=>`<button data-a="ev" data-i="${i}">${c[0]}</button>`).join('')}</div></div>`}
-function evChoose(i){VIEW=null;const c=EV[G.ev].c[i];G.fav+=c[1];G.ev=null;save();app.innerHTML=`<div class="box"><p>${c[2]}</p><div class="row"><button class="pri" data-a="world">Tiếp tục</button></div></div>`}
+function evChoose(i){VIEW=null;const c=EV[G.ev].c[i];G.fav+=c[1];weave(c[3]);G.ev=null;save();app.innerHTML=`<div class="box"><p>${c[2]}</p><div class="row"><button class="pri" data-a="world">Tiếp tục</button></div></div>`}
 const SHARDS=['Đêm trước khi Vaelmora có tên, năm người đứng dưới một cây đèn sao. Họ cùng nắm một sợi chỉ bạc và hứa không ai được buông trước.','Caelen, người trẻ nhất, là người vá sợi chỉ mỗi khi nó đứt. Ai cũng gọi cậu là “người giữ kim”.','Mirenthal ghi chép tất cả, kể cả những lần Caelen lặng lẽ đứng ngoài vòng tròn. Ông viết: “Người ở ngoài cũng là người dệt.”','Brokk từng cãi nhau với Caelen vì một chiếc búi gãy. Sau đó Caelen giữ cán búi suốt đời, chưa bao giờ nói vì sao.','Lunael có giấc mơ về một bàn tay thiếu một ngón, luôn đưa ra từ phía sau. Nàng không bao giờ biết đó là ai.','Aldren đã đóng cổng thành với Caelen ở bên ngoài, vì sợ cậu mang bóng tối vào. Ông hối hận suốt mười năm.','Nghi thức Dệt Chỉ cần đủ năm người. Họ chọn bốn, và bỏ lại người thứ năm bên ngoài vòng sáng.','Caelen không chết. Bóng tối đã nuốt lấy cậu khi cậu đứng một mình dưới mưa, và nó bắt đầu nói bằng giọng của cậu.','Những vết nứt trên thế giới không phải do Vorkhas gây ra từ đầu. Chúng là vết khâu cũ bị bỏ mặc suốt nhiều năm.','Vaela tìm thấy một trang sổ bị xé: “Nếu sợi chỉ thứ năm được nối lại, thế giới sẽ không cần ai hy sinh nữa.”','Ignavar thức dậy trước khi bạn đến. Con rồng nói rằng nó chưa bao giờ muốn đốt làng, và đã thấy Caelen khóc trong bóng tối.','Khi bạn đứng trước Ngôi Đen, bạn nhận ra đôi mắt kia giống hệt một người trong bức tranh cổ: người đứng bên ngoài vòng tròn, cầm chiếc cán búi gãy.'];
 const FINALE='Những mảnh ký ức ghép lại thành một sự thật: Vorkhas chính là Caelen, người thứ năm bị bỏ quên. Và bạn, người lữ hành đã dệt lại mọi sợi chỉ, cũng đang cầm sợi chỉ bạc đứt của cậu ấy. Nếu bạn nối nó lại, cánh cửa của bóng tối có thể mở ra theo cách khác.';
 const FX=[];
@@ -351,36 +385,44 @@ function worldMap4(sel){
 }
 let VIEW=null;const WWD=1920;
 document.head.insertAdjacentHTML('beforeend','<style>.wvs{position:fixed;inset:0;background:#0a2034;z-index:5;overflow:hidden;touch-action:none}.wvs canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.wvt{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 8px;background:linear-gradient(#0d0b14ee,#0d0b1400);z-index:2;color:#eee9ff;font-size:13px}.wvz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:2}.wvz button{width:44px;height:44px;font-size:20px;padding:0}.wvb{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 48px);max-height:34vh;overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;z-index:2;font-size:14px}.wvn{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:6px;z-index:2;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}.wvn button{padding:8px 12px;font-size:14px}</style>');
-function wmInfo(sel){const cur=G.stage;return sel<cur?`<b>${ST[sel].t}</b><p>Đã giải phóng. ${G.hist[sel]||''}</p>`:sel===cur?`<b>${ST[sel].t}</b><p>${ST[sel].s}</p><button class="pri" data-a="stage">Vào vùng này</button>`:`<b>❔ Vùng ${sel+1}</b><p>Chưa đến. Bóng tối vẫn bao phủ nơi này.</p>`}
+function wmInfo(id){const nd=NODE(id);if(!nd)return'';const s=nd.def,cur=G.stage,ch=nodeChosen();
+ if(nd.ch<cur)return `<b>${s.t}</b><p>Đã giải phóng. ${G.hist[id]||''}</p>`;
+ if(nd.ch===cur){if(!ch||id===G.node)return `<b>${s.t}</b><p>${s.s}</p><button class="pri" data-a="stage" data-i="${id}">Vào vùng này</button>`;return `<b>${s.t}</b><p>Bạn đã rẽ hướng khác ở chương này.</p>`}
+ return `<b>❔ ${s.t}</b><p>Chưa đến. Bóng tối vẫn bao phủ nơi này.</p>`}
 function wmFit(){const cv=$('wmc');if(!cv||!VIEW)return;const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;VIEW.d=d}
 function wmZ(f){if(!VIEW)return;VIEW.z=Math.max(VIEW.zb*.6,Math.min(VIEW.zb*4,VIEW.z*f));wmDraw()}
-function wmCenter(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,p=MP[G.stage]||MP[MP.length-1];VIEW.x=p[0]*S-cv.clientWidth/2/VIEW.z;VIEW.y=p[1]*S-cv.clientHeight/2/VIEW.z;wmDraw()}
+function wmCenter(){const cv=$('wmc');if(!cv||!VIEW)return;const S=WWD/100,nd=NODE(G.node)||CHNODES(G.stage)[0],p=[nd.x,nd.y];VIEW.x=p[0]*S-cv.clientWidth/2/VIEW.z;VIEW.y=p[1]*S-cv.clientHeight/2/VIEW.z;wmDraw()}
 function wmDraw(){const cv=$('wmc');if(!cv||!VIEW||!VIEW.d)return;const cx=cv.getContext('2d'),d=VIEW.d,z=VIEW.z,S=WWD/100,W=cv.clientWidth,H=cv.clientHeight,cur=G.stage;
  cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#0a2034';cx.fillRect(0,0,cv.width,cv.height);
  cx.setTransform(d*z,0,0,d*z,-VIEW.x*d*z,-VIEW.y*d*z);
  cx.drawImage(makeTerrain(),0,0,WWD,WWD);
  cx.lineCap='round';cx.lineJoin='round';
- cx.beginPath();MP.forEach((p,i)=>i?cx.lineTo(p[0]*S,p[1]*S):cx.moveTo(p[0]*S,p[1]*S));cx.strokeStyle='rgba(40,25,10,.6)';cx.lineWidth=20;cx.stroke();
- for(let k=0;k<MP.length-1;k++){const a=MP[k],b=MP[k+1];cx.beginPath();cx.moveTo(a[0]*S,a[1]*S);cx.lineTo(b[0]*S,b[1]*S);
-  if(k<cur){cx.setLineDash([]);cx.strokeStyle='#f0c35a';cx.lineWidth=12;cx.shadowColor='#f0c35a';cx.shadowBlur=24}else{cx.setLineDash([24,20]);cx.strokeStyle='#e0c890';cx.lineWidth=8;cx.shadowBlur=0}
-  cx.stroke();cx.shadowBlur=0}
+ const path=G.path||[];
+ const segCol=(a,b)=>{const i=path.indexOf(a.id);if(i>=0&&path[i+1]===b.id){const th=(G.thHist||{})[a.ch];return th?THCOL[th]:'#f0c35a'}return null};
+ cx.strokeStyle='rgba(40,25,10,.6)';cx.lineWidth=20;
+ NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{cx.beginPath();cx.moveTo(a.x*S,a.y*S);cx.lineTo(b.x*S,b.y*S);cx.stroke()})});
+ NODES.forEach(a=>{CHNODES(a.ch+1).forEach(b=>{const c=segCol(a,b);cx.beginPath();cx.moveTo(a.x*S,a.y*S);cx.lineTo(b.x*S,b.y*S);
+  if(c){cx.setLineDash([]);cx.strokeStyle=c;cx.lineWidth=12;cx.shadowColor=c;cx.shadowBlur=24}
+  else{cx.setLineDash([24,20]);cx.strokeStyle='#e0c890';cx.lineWidth=8;cx.shadowBlur=0}
+  cx.stroke();cx.shadowBlur=0})});
  cx.setLineDash([]);
  if(z>VIEW.zb*1.2){cx.font='italic 70px Georgia, serif';cx.textAlign='center';cx.fillStyle='#f4ead0';cx.shadowColor='#000';cx.shadowBlur=14;MR.forEach(l=>cx.fillText(l[2],l[0]*S,l[1]*S));cx.shadowBlur=0}
- const now=performance.now();
- MP.forEach((p,i)=>{const st=i<cur?'done':i===cur?'cur':'lock',x=p[0]*S,y=p[1]*S,r=52;
-  if(st==='cur'){const pr=(now%1600)/1600;cx.beginPath();cx.arc(x,y,r+pr*44,0,7);cx.strokeStyle='rgba(240,195,90,'+(1-pr)+')';cx.lineWidth=6;cx.stroke()}
-  cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=st==='done'?'#5fd38d':st==='cur'?'#f0c35a':'#6b5f48';cx.fill();cx.strokeStyle='#1a1208';cx.lineWidth=7;cx.stroke();
-  cx.fillStyle='#1a1208';cx.font='bold 56px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(i+1),x,y+2);cx.textBaseline='alphabetic';
-  if(z>VIEW.zb*1.2){cx.font='italic 46px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(ST[i]?ST[i].t:'',x,y+r+60);cx.shadowBlur=0}
+ const now=performance.now(),chosen=nodeChosen();
+ NODES.forEach(n=>{const x=n.x*S,y=n.y*S,r=n.ch===3||n.ch===7||n.ch===11?60:52;
+  const st=n.ch<cur?'done':n.ch===cur?(chosen?(n.id===G.node?'cur':'lock'):'choice'):'lock';
+  if(st==='cur'||st==='choice'){const pr=(now%1600)/1600;cx.beginPath();cx.arc(x,y,r+pr*44,0,7);cx.strokeStyle='rgba(240,195,90,'+(1-pr)+')';cx.lineWidth=6;cx.stroke()}
+  cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=st==='done'?'#5fd38d':st==='cur'||st==='choice'?'#f0c35a':'#6b5f48';cx.fill();cx.strokeStyle='#1a1208';cx.lineWidth=7;cx.stroke();
+  cx.fillStyle='#1a1208';cx.font='bold 56px Georgia, serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(st==='done'?'✓':String(n.ch+1),x,y+2);cx.textBaseline='alphabetic';
+  if(z>VIEW.zb*1.2||st==='cur'||st==='choice'){cx.font='italic 46px Georgia, serif';cx.fillStyle=st==='lock'?'#9a8f70':'#f4ead0';cx.shadowColor='#000';cx.shadowBlur=10;cx.fillText(n.def.t,x,y+r+60);cx.shadowBlur=0}
  });
- const pm=MP[cur];cx.font='110px serif';cx.textAlign='center';cx.fillText('🧵',pm[0]*S,pm[1]*S-96);
+ const pm=nodeChosen()?NODE(G.node):CHNODES(cur)[0];cx.font='110px serif';cx.textAlign='center';cx.fillText('🧵',pm.x*S,pm.y*S-96);
  cx.setTransform(d,0,0,d,0,0);
  const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
 }
 function wmLoop(){if(!$('wmc')){VIEW&&(VIEW.loop=false);return}wmDraw();requestAnimationFrame(wmLoop)}
 function worldMap5(sel){musMood('calm');
- const cur=G.stage;if(sel==null)sel=cur;
- app.innerHTML=`<div class="wvs"><div class="wvt"><span>Vùng ${cur+1}/${ST.length} · ${G.al?FAC[G.al]:'Chưa liên minh'}</span><span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span></div>
+ const cur=G.stage;if(sel==null)sel=nodeChosen()?G.node:CHNODES(cur)[0].id;
+ app.innerHTML=`<div class="wvs"><div class="wvt"><span>Chương ${cur+1}/12 · ${G.al?FAC[G.al]:'Chưa liên minh'}</span><span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span><span>🧵 ${THN[domTh()][0]} ${(G.th||{})[domTh()]||0}</span></div>
  <canvas id="wmc"></canvas>
  <div class="wvz"><button class="pri" onclick="wmZ(1.25)">+</button><button onclick="wmZ(.8)">−</button><button onclick="wmCenter()">🧵</button></div>
  <div class="wvb" id="wvb">${wmInfo(sel)}</div>
@@ -399,7 +441,7 @@ function worldMap5(sel){musMood('calm');
  cv.onpointerup=cv.onpointercancel=e=>{const was=pts.size;pts.delete(e.pointerId);
   if(was===1&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<8){
    const r=cv.getBoundingClientRect(),S=WWD/100,wx=(e.clientX-r.left)/VIEW.z+VIEW.x,wy=(e.clientY-r.top)/VIEW.z+VIEW.y;
-   let best=-1,bd=1e9;MP.forEach((p,i)=>{const dd=Math.hypot(p[0]*S-wx,p[1]*S-wy);if(dd<bd){bd=dd;best=i}});
+   let best=null,bd=1e9;NODES.forEach(n=>{const dd=Math.hypot(n.x*S-wx,n.y*S-wy);if(dd<bd){bd=dd;best=n.id}});
    if(bd<70/VIEW.z){$('wvb').innerHTML=wmInfo(best)}
   }
   if(!pts.size)start=null};
@@ -479,11 +521,24 @@ const OPEN=[['Thư Từ Chim Sẻ','Một con chim sẻ đáp xuống vai {n}, c
 ['Mảnh Bản Đồ Rách','Một lữ khách hấp hối trao cho {n} nửa tấm bản đồ: "Nửa còn lại ở làng Sông Tro, nếu làng còn." Rồi ông ngừng thở.'],
 ['Lời Hứa Cũ','{n} từng hứa với một người bạn sẽ quay lại làng Sông Tro vào mùa này. Khi tới nơi, họ thấy khói và nhớ ra mình đã đến muộn bao nhiêu năm.'],
 ['Giấc Mơ Không Tên','Đêm nào {n} cũng mơ thấy năm người đứng dưới một ngọn đèn sao, và mỗi lần chỉ nhớ được bốn gương mặt. Sáng nay, giấc mơ chỉ về phía Sông Tro.']];
-const newG=()=>{const ids=HEROES.map(h=>h.id).sort(()=>Math.random()-.5).slice(0,4);return{stage:0,owned:ids.slice(),party:ids.slice(),fav:0,lvl:{},dr:null,drMet:{},picked:-1,hist:[],al:null,run:{o:Math.floor(Math.random()*OPEN.length),sw:[Math.random()<.5,Math.random()<.5]}}};
+const newG=()=>{const ids=HEROES.map(h=>h.id).sort(()=>Math.random()-.5).slice(0,4);return{stage:0,node:'n0',path:['n0'],th:{r:0,b:0,p:0,g:0},thHist:{},lastTh:null,owned:ids.slice(),party:ids.slice(),fav:0,lvl:{},dr:null,drMet:{},picked:'',hist:{},al:null,run:{o:Math.floor(Math.random()*OPEN.length),sw:[Math.random()<.5,Math.random()<.5]}}};
 function intro(){musMood('calm');const o=OPEN[(G.run&&G.run.o)||0],f=hero(G.party[0]);app.innerHTML=`<div class="box"><h3>${o[0]}</h3><p>${o[1].replace('{n}',f.n)}</p><p><b>Đồng hành:</b> ${G.party.map(id=>hero(id).ic+' '+hero(id).n).join(', ')}</p><div class="row"><button class="pri" data-a="go">Lên đường</button></div></div>`}
 const save=()=>{try{localStorage.setItem('vael',JSON.stringify(G))}catch(e){}};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem('vael'));return d&&d.owned?d:null}catch(e){return null}};
 let G=load(),B=null;applyRoute();
+function migrateSave(){if(!G||G.node)return;
+ const byName=t=>NODES.find(n=>n.def.t===t);
+ const stg=Math.min(G.br!=null?(G.brFrom||0):G.stage,11);
+ const cur=byName(ST[stg]&&ST[stg].t);
+ G.node=cur?cur.id:CHNODES(stg)[0].id;
+ G.path=[];for(let s=0;s<stg;s++){const nd=byName(ST[s]&&ST[s].t);G.path.push(nd?nd.id:CHNODES(s)[0].id)}
+ G.path.push(G.node);
+ const oh=G.hist||{},op=G.pc||{};G.hist={};G.pc={};G.th={r:0,b:0,p:0,g:0};
+ Object.keys(oh).forEach(s=>{const nd=byName(ST[s]&&ST[s].t);if(nd&&oh[s])G.hist[nd.id]=oh[s]});
+ Object.keys(op).forEach(s=>{const nd=byName(ST[s]&&ST[s].t);if(!nd)return;G.pc[nd.id]=op[s];const th=nd.def.c[op[s]]&&nd.def.c[op[s]][3];if(th){G.th[th]=(G.th[th]||0)+1;G.lastTh=th}});
+ if(G.picked!=null&&G.picked!==-1&&G.picked!==''){const nd=byName(ST[G.picked]&&ST[G.picked].t);G.picked=nd?nd.id:''}else G.picked='';
+ G.thHist=G.thHist||{};
+ save()}
 
 const mult=(a,d)=>EL[a]===d?1.5:EL[d]===a?.7:1;
 const alive=u=>u.hp>0;
@@ -494,7 +549,7 @@ const skDesc=s=>{const eff={dmg:`sát thương ${Math.round(s.p*100)}%`,heal:`h�
  return `${eff}, ${tg}${s.cd?`, hồi chiêu ${s.cd}`:''}${s.st?', có thể choáng':''}${s.drain?', hút máu':''}`};
 
 function menu(){musMood('calm');
- app.innerHTML=`<div class="box"><p>Đại lục Vaelmora đang bị nuốt bởi bóng tối. Bạn dẫn một đội nhỏ đi qua 12 vùng đất để dệt lại những sợi chỉ đã đứt.</p>
+ app.innerHTML=`<div class="box"><p>Đại lục Vaelmora đang bị nuốt bởi bóng tối. Bạn dẫn một đội nhỏ đi qua 12 chương để dệt lại những sợi chỉ đã đứt. Mỗi chương rẽ 2-3 nhánh, hội tụ ở chương 4, 8 và 12.</p>
  <div class="row">${G?'<button class="pri" data-a="cont">Tiếp tục</button>':''}<button class="pri" data-a="new">Hành trình mới</button><button data-a="lib">Thư viện anh hùng</button><button data-a="face">Chỉnh hướng nhân vật</button></div></div>
  <div class="box"><b>⚙️ Cài đặt</b>
  <div class="row"><button data-a="tog-mus">🎵 Nhạc nền: ${MUSON?'BẬT':'TẮT'}</button><button data-a="tog-sfx">🔊 Hiệu ứng: ${AU.on?'BẬT':'TẮT'}</button></div>
@@ -504,21 +559,22 @@ function menu(){musMood('calm');
  <p>• Khắc chế nguyên tố: Ánh khắc Bóng, Bóng khắc Viêm, Viêm khắc Băng, Băng khắc Ánh (gây 1.5 lần, bị ngược lại 0.7 lần).</p>
  <p>• Dệt Chỉ: hai người đứng cạnh nhau (ô 1-2 và ô 3-4) nhận khiên chung đầu mỗi vòng.</p>
  <p>• Đồng đội: mỗi người gia nhập vào một thời điểm cố định của cốt truyện. Một số người chỉ đi theo nếu bạn chọn đúng, và tướng cùng phe với liên minh của bạn gia nhập với +1 cấp. Người đã lỡ có thể gặp lại ở các vùng sau nếu Lòng Dân từ +1 trở lên.</p>
- <p>• Lòng Dân: lựa chọn ở mỗi vùng thay đổi lòng dân. Lòng dân cao giúp cả đội mạnh hơn, thấp thì yếu đi, và quyết định kết cục.</p></div>`;
+ <p>• Lòng Dân: lựa chọn ở mỗi vùng thay đổi lòng dân. Lòng dân cao giúp cả đội mạnh hơn, thấp thì yếu đi.</p>
+ <p>• Chỉ Định Mệnh: mỗi lựa chọn dệt 1 sợi chỉ — 🔴 Đỏ chiến tranh, 🔵 Xanh lòng dân, 🟣 Tím bí mật, 🟡 Vàng rồng. Chỉ trội quyết định kết cục và ý nghĩa cú lật cuối cùng.</p></div>`;
 }
 
 /* Nhánh Rừng Tiên Đen: rẽ ở vùng 6 (Hồ Long Tĩnh), 6 vùng, xong quay lại đúng stage đã rẽ */
-const curS=()=>G.br!=null?BR[G.br]:ST[G.stage];
+const curS=()=>{if(G.br!=null)return BR[G.br];const nd=NODE(G.node)||CHNODES(G.stage)[0];return nd?nd.def:ST[0]};
 const curEm=()=>1+((G.br!=null?G.brFrom+G.br:G.stage))*.05;
 function branchSquad(){return BR[G.br].f.slice()}
 function enterBranch(){G.br=0;G.brFrom=G.stage;G.brPicked=-1;G.brHist=[];G.brPc={};save();storyMap()}
 function storyMap(){
  const s=curS();if(!s)return ending();
  const inBr=G.br!=null;
- const picked=inBr?G.brPicked===G.br:G.picked===G.stage;
- let h=`<div class="box"><small>${inBr?('🌑 Nhánh: Rừng Tiên Đen · Vùng '+(G.br+1)+'/'+BR.length):('Vùng '+(G.stage+1)+'/'+ST.length)} · <span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span></small><h3>${s.t}</h3><p>${s.s}</p>`;
+ const picked=inBr?G.brPicked===G.br:G.picked===G.node;
+ let h=`<div class="box"><small>${inBr?('🌑 Nhánh: Rừng Tiên Đen · Vùng '+(G.br+1)+'/'+BR.length):('Chương '+(G.stage+1)+'/12')} · <span class="fav">Lòng dân ${G.fav>0?'+':''}${G.fav}</span> · ${thLine()}</small><h3>${s.t}</h3><p>${s.s}</p>`;
  if(!picked)h+=`<div class="row">${s.c.map((c,i)=>`<button data-a="ch" data-i="${i}">${c[0]}</button>`).join('')}</div>`;
- else h+=`<p><i>${inBr?(G.brHist[G.br]||''):G.hist[G.stage]||''}</i></p>`;
+ else h+=`<p><i>${inBr?(G.brHist[G.br]||''):G.hist[G.node]||''}</i></p>`;
  if(!inBr&&curS().t==='Hồ Long Tĩnh'&&!G.brDone)h+=`<div class="box"><b>🌑 Rừng Tiên Đen</b><p>Phía tây thung lũng, một khu rừng đen kịt chắn ngang đường — cây cối đen như than, không một tia sáng lọt qua. Có người nói Đen Tiên ẩn trong đó, và có thứ gì đó trong rừng đang gọi tên bạn.</p><div class="row"><button data-a="branch">🌑 Rẽ vào Rừng Tiên Đen</button></div></div>`;
  h+=G.dr?`<div class="box"><b>🐉 Rồng đồng hành: ${E[G.dr.id].n}</b> · Lv${drLv(G.dr)} · <small>${E[G.dr.id].el} · ra trận cùng đội</small> <button data-a="dragon">Xem rồng</button></div>`:`<div class="box"><small>🐉 Chưa có rồng đồng hành — gặp rồng trên đường (15%/trận) rồi thuần hóa nó. <button data-a="dragon">Xem</button></small></div>`;
  h+=`<div class="box"><b>Đội hình ra trận (tối đa 4)</b><div class="pt-grid">${G.owned.map(id=>{const x=hero(id),on=G.party.includes(id);return `<button data-a="pt" data-i="${id}" class="pt-cell ${on?'sel pri':''}">${(SPRK[id]&&SPRT[SPRK[id]])?`<img class="pt-ic" src="${SPRT[SPRK[id]]}" alt="">`:x.ic}${on?'<b class="pt-ck">✓</b>':''}<span class="pt-nm">${x.n.split(' ')[0]}</span></button>`}).join('')}</div></div>`;
@@ -529,7 +585,8 @@ function storyMap(){
 const MP=[[8,80],[18,62],[30,74],[42,52],[30,30],[18,16],[40,18],[56,34],[70,20],[82,40],[66,62],[84,80]];
 const MR=[[6,94,'Sông Tro'],[22,6,'Rừng Băng'],[76,6,'Hầm Viêm'],[92,94,'Tinh Tú'],[50,93,'Vực Lửa'],[90,56,'Ngai Đen']];
 function map(){worldMap()}
-function worldMap(sel){if(!ST[G.stage])return ending();if(G.stage===3&&!G.al){allyScreen();return}if(G.ev!=null){eventScreen();return}return worldMap5(sel)}
+function pickNode(id){const nd=NODE(id);if(!nd||nd.ch!==G.stage)return;if(nodeChosen()&&id!==G.node)return;if(id!==G.node){G.node=id;G.path=G.path||[];if(G.path[G.path.length-1]!==id)G.path.push(id);save()}}
+function worldMap(sel){if(G.stage>=12)return ending();if(G.stage===3&&!G.al){allyScreen();return}if(G.ev!=null){eventScreen();return}return worldMap5(sel)}
 function worldMapOld(sel){
  if(!ST[G.stage])return ending();
  if(G.stage===3&&!G.al){allyScreen();return}
@@ -548,7 +605,8 @@ function worldMapOld(sel){
  <div class="box">${info}</div>
  <div class="row"><button data-a="lib">Thư viện</button><button data-a="menu">Menu</button></div>`;
 }
-function choose(i){if(G.br!=null){const c=BR[G.br].c[i];G.fav+=c[1];G.brHist[G.br]=c[2]+(c[1]?` (Lòng dân ${c[1]>0?'+':''}${c[1]})`:'');G.brPc=G.brPc||{};G.brPc[G.br]=i;G.brPicked=G.br;save();storyMap();return}const c=ST[G.stage].c[i];G.fav+=c[1];G.hist[G.stage]=c[2]+(c[1]?` (Lòng dân ${c[1]>0?'+':''}${c[1]})`:'');G.pc=G.pc||{};G.pc[G.stage]=i;G.picked=G.stage;save();storyMap()}
+function choose(i){if(G.br!=null){const c=BR[G.br].c[i];G.fav+=c[1];weave(c[3]);G.brHist[G.br]=c[2]+(c[1]?` (Lòng dân ${c[1]>0?'+':''}${c[1]})`:'');G.brPc=G.brPc||{};G.brPc[G.br]=i;G.brPicked=G.br;save();storyMap();return}
+const nd=NODE(G.node),c=nd.def.c[i];G.fav+=c[1];weave(c[3]);G.thHist=G.thHist||{};G.thHist[G.stage]=c[3]||null;G.hist=G.hist||{};G.hist[G.node]=c[2]+(c[1]?` (Lòng dân ${c[1]>0?'+':''}${c[1]})`:'');G.pc=G.pc||{};G.pc[G.node]=i;G.picked=G.node;save();storyMap()}
 function toggleParty(id){const p=G.party,k=p.indexOf(id);if(k>=0){if(p.length>1)p.splice(k,1)}else if(p.length<4)p.push(id);save();storyMap()}
 
 const DRAGON_RATE=.15;
@@ -593,7 +651,7 @@ function startBattle(){musMood('battle');
 
 const DE_TIERS=[['DE01','DE02','DE03','DE04','DE11','DE12'],['DE05','DE06','DE07','DE09','DE13','DE18'],['DE08','DE10','DE14','DE15','DE17','DE19']];
 const DE_T4X=['DE08','DE10','DE14','DE15','DE16','DE17','DE19'];
-function storySquad(){const s=ST[G.stage],base=s.f.slice(),t=Math.min(3,G.stage/3|0),nDE=t===0?1:2,picks=shuffle(t<3?DE_TIERS[t]:DE_T4X).slice(0,nDE);if(G.stage===11)picks[0]='DE20';const idx=base.map((e,i)=>E[e]&&E[e].boss?null:i).filter(i=>i!==null);shuffle(idx).slice(0,Math.min(nDE,idx.length)).forEach((bi,k)=>{base[bi]=picks[k]});return base}
+function storySquad(){const s=curS(),base=s.f.slice(),t=Math.min(3,G.stage/3|0),nDE=t===0?1:2,picks=shuffle(t<3?DE_TIERS[t]:DE_T4X).slice(0,nDE);if(G.stage===11)picks[0]='DE20';const idx=base.map((e,i)=>E[e]&&E[e].boss?null:i).filter(i=>i!==null);shuffle(idx).slice(0,Math.min(nDE,idx.length)).forEach((bi,k)=>{base[bi]=picks[k]});return base}
 function log(t){B.log.push(t);if(B.log.length>80)B.log.shift()}
 
 function newRound(){
@@ -711,7 +769,7 @@ function renderOld(){
   ${u.sk.map((s,k)=>{const c=u.cd[s.n]||0;return `<button data-a="sk" data-i="${k}" ${c?'disabled':''} class="${B.pick&&B.pick.s===s?'sel':''}">${sico(s,u)} ${s.n}${c?' ('+c+')':''}</button>`}).join('')}</div>
   <small>${u.sk.map(s=>sico(s,u)+' '+s.n+': '+skDesc(s)).join('<br>')}</small></div>`;
  }else if(u){panel=`<div class="box"><small>Đối thủ ${u.ic} ${u.n} đang hành động...</small></div>`}
- app.innerHTML=`<div class="box"><div class="row"><small>Vòng ${B.round}</small><small>${G.stage<ST.length?ST[G.stage].t:''}</small></div></div>
+ app.innerHTML=`<div class="box"><div class="row"><small>Vòng ${B.round}</small><small>${curS().t}</small></div></div>
  <div class="grid2"><div class="side">${side('A')}</div><div class="side">${side('B')}</div></div>
  ${panel}`;
 }
@@ -724,17 +782,19 @@ function renderResult(){if(B.over==='win'&&!B.xpd){B.xpd=1;xpGain();if(B.hasDr&&
  <div class="row">${w&&B.dragon&&!B.tameDone?'<button class="pri" data-a="tame">🐉 Thuần hóa '+E[B.dragon].n+'</button><button data-a="tame-no">🎁 Lấy bảo vật</button>':(w?'<button class="pri" data-a="win-next">Tiếp tục hành trình</button>':'<button class="pri" data-a="retry">Thử lại</button>')}<button data-a="menu">Menu</button></div></div>`;
 }
 
+function sweepMissed(done,node){Object.keys(RECRUIT).forEach(nid=>{const r=RECRUIT[nid],nd=NODE(nid);if(nd&&nd.ch<=done&&nid!==node&&!G.owned.includes(r.id)&&!(G.missed||[]).includes(r.id))G.missed=(G.missed||[]).concat([r.id])})}
 function afterWin(){
- if(G.br!=null){if(G.br>=BR.length-1){G.brDone=1;G.br=null;const g={uid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),rar:'SR',n:'Bùa Rừng Đen',st:{atk:0,def:0,hp:48}};G.gear=G.gear||[];G.gear.push(g);save();app.innerHTML=`<div class="box"><h3>🌑 Rừng Tiên Đen đã qua</h3><p>Bạn bước ra khỏi rừng, phía sau lưng, bóng tối khép lại như chưa từng mở. Trong tay bạn là một vật rừng để lại — nó vẫn còn ấm.</p><p>🎁 Nhận <b style="color:${RARS.SR.c}">[SR] Bùa Rừng Đen</b> (+48 Máu)</p><p><small>Đã quay lại tuyến chính: ${ST[G.stage].t}.</small></p><div class="row"><button class="pri" data-a="world">Tiếp tục hành trình</button></div></div>`;return}G.br++;save();storyMap();return}
+ if(G.br!=null){if(G.br>=BR.length-1){G.brDone=1;G.br=null;const g={uid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),rar:'SR',n:'Bùa Rừng Đen',st:{atk:0,def:0,hp:48}};G.gear=G.gear||[];G.gear.push(g);save();app.innerHTML=`<div class="box"><h3>🌑 Rừng Tiên Đen đã qua</h3><p>Bạn bước ra khỏi rừng, phía sau lưng, bóng tối khép lại như chưa từng mở. Trong tay bạn là một vật rừng để lại — nó vẫn còn ấm.</p><p>🎁 Nhận <b style="color:${RARS.SR.c}">[SR] Bùa Rừng Đen</b> (+48 Máu)</p><p><small>Đã quay lại tuyến chính: ${curS().t}.</small></p><div class="row"><button class="pri" data-a="world">Tiếp tục hành trình</button></div></div>`;return}G.br++;save();storyMap();return}
  G.mem=(G.mem||[]).concat([G.stage]);void 0;
- const done=G.stage,rc=RECRUIT[done],ci=(G.pc&&G.pc[done])||0;let joined=false,missed=false;
+ const done=G.stage,node=G.node,rc=RECRUIT[node],ci=(G.pc&&G.pc[node])||0;let joined=false,missed=false;
  if(rc&&!G.owned.includes(rc.id)){
   if(rc.need!=null&&ci!==rc.need){missed=true;G.missed=(G.missed||[]).concat([rc.id])}
   else{joined=true;G.owned.push(rc.id);if(G.al&&hero(rc.id).f===G.al){G.lvl=G.lvl||{};G.lvl[rc.id]=Math.max(G.lvl[rc.id]||0,1)}}
  }
- G.stage++;if(G.stage<ST.length&&Math.random()<.4)G.ev=Math.floor(Math.random()*EV.length);save();
- if(G.stage>=ST.length)return ending();
- SQ=[];if(joined||missed)SQ.push({k:'rec',st:done,ok:joined});
+ sweepMissed(done,node);
+ G.stage++;if(G.stage<12&&Math.random()<.4)G.ev=Math.floor(Math.random()*EV.length);save();
+ if(G.stage>=12)return ending();
+ SQ=[];if(joined||missed)SQ.push({k:'rec',st:node,ok:joined});
  const rt=RETURN_ORDER.find(id=>RETURN[id].w<=done&&(G.missed||[]).includes(id)&&!G.owned.includes(id)&&!(G.rd&&G.rd[id])&&G.fav>=1&&!(rc&&rc.id===id));
  if(rt)SQ.push({k:'ret',id:rt});
  if(SQ.length)return nextScene();
@@ -742,18 +802,18 @@ function afterWin(){
 }
 
 const RECRUIT={
-0:{id:'sera',t:['Khi bạn dắt lũ trẻ ra bến, một nữ kiếm sĩ trẻ chặn mũi giáo cuối cùng của Hắc Triều. "Tôi là Sera. Mẹ tôi ngã xuống vì một người ra lệnh mà chưa từng xuống ngựa. Hôm nay tôi thấy một người xuống ngựa vì dân làng. Cho tôi đi cùng."','Bạn đến bến muộn. Sera đã tự dẫn lũ trẻ lên thuyền, tay vẫn còn run. "Bắt được tên lính rồi, tốt. Nhưng cho tôi đi cùng, để lần sau không ai phải đến muộn."']},
-1:{id:'ilvi',need:0,t:['Dây leo vừa bắt xong nhịp cuối, một cô gái nhỏ con từ trên cây nhảy xuống. "Ilvi. Tôi bắn trăn băng từ nãy giờ mà chẳng ai ngó." Cô cười, gỡ cung khỏi vai. "Rừng đã chọn bạn. Tôi chọn đi theo rừng."'],
+n0:{id:'sera',t:['Khi bạn dắt lũ trẻ ra bến, một nữ kiếm sĩ trẻ chặn mũi giáo cuối cùng của Hắc Triều. "Tôi là Sera. Mẹ tôi ngã xuống vì một người ra lệnh mà chưa từng xuống ngựa. Hôm nay tôi thấy một người xuống ngựa vì dân làng. Cho tôi đi cùng."','Bạn đến bến muộn. Sera đã tự dẫn lũ trẻ lên thuyền, tay vẫn còn run. "Bắt được tên lính rồi, tốt. Nhưng cho tôi đi cùng, để lần sau không ai phải đến muộn."']},
+n1:{id:'ilvi',need:0,t:['Dây leo vừa bắt xong nhịp cuối, một cô gái nhỏ con từ trên cây nhảy xuống. "Ilvi. Tôi bắn trăn băng từ nãy giờ mà chẳng ai ngó." Cô cười, gỡ cung khỏi vai. "Rừng đã chọn bạn. Tôi chọn đi theo rừng."'],
  miss:'Bên kia vực, Ilvi hạ cung xuống. "Bạn thắng trận này, nhưng những người bị bỏ lại là gương mặt tôi sẽ nhớ." Cô quay vào rừng và không ngoái lại.'},
-2:{id:'durin',t:['Brokk reo to, và cánh cửa đá phía sau mở ra. Durin Đại Vương Búa bước ra với chiếc búa đúc từ mảnh sao rơi. "Ai uống cạn cốc rượu của hầm này thì là người của hầm này. Ta đi cùng."','Bạn bàn chiến lược bên bàn đá, cốc rượu vẫn còn nguyên. Durin nhìn một lúc lâu rồi gật đầu. "Không uống cũng được. Nhưng ta muốn tự mắt xem một người biết lập kế có biết giữ lời không. Ta đi cùng."']},
-3:{id:'vaela',t:['Trong đống ghi chép cấm, một cô gái trẻ ngẩng đầu, mắt đã đọc xong trang bạn chưa kịp lật. "Vaela. Tên bạn nằm trong sổ của tôi từ trước khi bạn đến. Cho tôi đi cùng, tôi muốn biết trang cuối viết gì."','Khi Mirenthal chỉ cho bạn ngôi sao chưa có tên, Vaela lặng lẽ ghi nó vào sổ. "Tôi là Vaela. Chưa ai từng hỏi tôi một câu như thế. Tôi sẽ đi cùng, để ghi tên nó khi bạn tìm ra."']},
-4:{id:'pim',need:0,t:['Khi Yêu Đá vỡ ra, một cậu bé thợ rèn lem luốc chui ra từ khe đá, tay cầm mẩu than. "Pim! Vết than trên đá này là tên cũ của người gác đèo. Cho em đi với, em muốn đọc nốt những cái tên khác."'],
+n3:{id:'durin',t:['Brokk reo to, và cánh cửa đá phía sau mở ra. Durin Đại Vương Búa bước ra với chiếc búa đúc từ mảnh sao rơi. "Ai uống cạn cốc rượu của hầm này thì là người của hầm này. Ta đi cùng."','Bạn bàn chiến lược bên bàn đá, cốc rượu vẫn còn nguyên. Durin nhìn một lúc lâu rồi gật đầu. "Không uống cũng được. Nhưng ta muốn tự mắt xem một người biết lập kế có biết giữ lời không. Ta đi cùng."']},
+n5:{id:'vaela',t:['Trong đống ghi chép cấm, một cô gái trẻ ngẩng đầu, mắt đã đọc xong trang bạn chưa kịp lật. "Vaela. Tên bạn nằm trong sổ của tôi từ trước khi bạn đến. Cho tôi đi cùng, tôi muốn biết trang cuối viết gì."','Khi Mirenthal chỉ cho bạn ngôi sao chưa có tên, Vaela lặng lẽ ghi nó vào sổ. "Tôi là Vaela. Chưa ai từng hỏi tôi một câu như thế. Tôi sẽ đi cùng, để ghi tên nó khi bạn tìm ra."']},
+n6:{id:'pim',need:0,t:['Khi Yêu Đá vỡ ra, một cậu bé thợ rèn lem luốc chui ra từ khe đá, tay cầm mẩu than. "Pim! Vết than trên đá này là tên cũ của người gác đèo. Cho em đi với, em muốn đọc nốt những cái tên khác."'],
  miss:'Pim ôm mảnh đá vỡ trong lòng, lắc đầu. "Em không đi cùng người đập vỡ một cái tên chưa kịp đọc." Cậu bé biến mất sau tảng đá cuối cùng.'},
-5:{id:'tharn',need:0,t:['Một thân cây già chậm rãi bước tới bên hồ, rễ lết trên đất. "Ta là Tharn. Hai trăm năm trước ta hứa với rồng mẹ sẽ canh trứng. Bạn đã thay ta giữ lời. Từ nay ta đi theo bạn."'],
+n7:{id:'tharn',need:0,t:['Một thân cây già chậm rãi bước tới bên hồ, rễ lết trên đất. "Ta là Tharn. Hai trăm năm trước ta hứa với rồng mẹ sẽ canh trứng. Bạn đã thay ta giữ lời. Từ nay ta đi theo bạn."'],
  miss:'Tharn cắm rễ bên hồ và quay lưng lại. "Rồng mẹ sẽ nhớ điều này lâu hơn bạn. Ta ở lại canh hồ." Khu rừng khép lại sau lưng ông.'},
-8:{id:'teo',need:0,t:['Từ sau bức tượng, một người già đọc tên từng người đã ngã xuống. "Teodric. Bạn là người đầu tiên đọc hết cuốn nhật ký này kể từ khi cổng thành đóng. Luật cũ của vương quốc cần một người như thế. Cho ta đi cùng."'],
+n12:{id:'teo',need:0,t:['Từ sau bức tượng, một người già đọc tên từng người đã ngã xuống. "Teodric. Bạn là người đầu tiên đọc hết cuốn nhật ký này kể từ khi cổng thành đóng. Luật cũ của vương quốc cần một người như thế. Cho ta đi cùng."'],
  miss:'Teodric nhặt cuốn nhật ký rơi xuống đất và khép lại. "Vàng bạn cầm sẽ không mua được tên những người này." Ông quay về bên bức tượng, không nói thêm.'},
-9:{id:'ossan',t:['Đêm trước khi quân địch lui, một ông già đếm sao trên tường thành quay lại. "Ossan. Ta từng đếm hơn bốn nghìn ngôi sao, giờ ta đếm người còn ở lại. Bạn vừa giữ lại cho ta thêm vài nghìn người. Ta đi cùng."','Quân sĩ hò reo, còn Ossan đứng lặng trên tường thành, đếm từng ngọn đuốc. "Ta không biết sẽ còn bao nhiêu người. Nhưng ta muốn là người đếm. Cho ta đi cùng."']}
+n13:{id:'ossan',t:['Đêm trước khi quân địch lui, một ông già đếm sao trên tường thành quay lại. "Ossan. Ta từng đếm hơn bốn nghìn ngôi sao, giờ ta đếm người còn ở lại. Bạn vừa giữ lại cho ta thêm vài nghìn người. Ta đi cùng."','Quân sĩ hò reo, còn Ossan đứng lặng trên tường thành, đếm từng ngọn đuốc. "Ta không biết sẽ còn bao nhiêu người. Nhưng ta muốn là người đếm. Cho ta đi cùng."']}
 };
 function recruitScreen(st,ok){
  const r=RECRUIT[st],h=hero(r.id),ci=(G.pc&&G.pc[st])||0;
@@ -766,14 +826,16 @@ function recruitScreen(st,ok){
 }
 let SQ=[];
 const ST0=ST.slice(),RC0=Object.assign({},RECRUIT);
-function applyStory(){ST.splice(0,ST.length,...ST0);Object.keys(RC0).forEach(k=>RECRUIT[k]=RC0[k]);const sw=(G&&G.run&&G.run.sw)||[];[[4,5],[8,9]].forEach((p,i)=>{if(sw[i]){const a=p[0],b=p[1];[ST[a],ST[b]]=[ST[b],ST[a]];[RECRUIT[a],RECRUIT[b]]=[RECRUIT[b],RECRUIT[a]]}})}
-applyRoute();
-const RETURN_ORDER=['ilvi','pim','tharn','teo'];
+function applyStory(){ST.splice(0,ST.length,...ST0);Object.keys(RC0).forEach(k=>RECRUIT[k]=RC0[k]);const sw=(G&&G.run&&G.run.sw)||[];[[4,5],[8,9]].forEach((p,i)=>{if(sw[i]){const a=p[0],b=p[1];[ST[a],ST[b]]=[ST[b],ST[a]]}})}
+applyRoute();migrateSave();
+const RETURN_ORDER=['ilvi','pim','tharn','teo','durin','ossan'];
 const RETURN={
 ilvi:{w:6,text:'Một mũi tên cắm xuống đất ngay trước chân bạn, đuôi tên buộc một chiếc lá. Ilvi ngồi trên cành cao, không nhìn xuống. "Tôi nghe dân làng kể về bạn. Họ không kể về những trận thắng, họ kể về những lần bạn quay lại. Tôi chưa quên điều bạn bỏ lại, nhưng tôi muốn xem bạn có quay lại thật không."',y:'Mời Ilvi đi cùng',n:'Để cô tự do',yt:'Ilvi nhảy xuống, nhặt mũi tên lên. "Lần này đừng để tôi phải bắn một mình."',nt:'Ilvi gật đầu rất nhẹ rồi biến vào tán lá. Dân làng nhớ bạn đã không ép cô.'},
 pim:{w:7,text:'Giữa đường, bạn thấy một dãy chữ than mới vẽ trên vách đá. Pim ngồi bên cạnh, đang ghép lại cái tên cũ của người gác đèo bằng từng mảnh đá vụn. "Em đã dựng lại được hết rồi. Chỉ thiếu một chữ. Anh có thể đọc cùng em không?"',y:'Đọc cùng Pim',n:'Để cậu làm tiếp',yt:'Hai người đọc xong cái tên. Pim lau tay vào áo và cười. "Giờ thì em đi với anh được rồi."',nt:'Bạn đặt thêm một mảnh đá lên vách rồi đi tiếp. Pim không nhìn theo, vẫn đang đọc.'},
 tharn:{w:8,text:'Trời đổ mưa suốt dọc đường. Khi bạn đi ngang hồ, mưa đột ngột tạnh. Tharn đứng đó, rễ ngập nước. "Rồng mẹ không còn nhìn bạn bằng mắt giận. Ta thì còn giữ lời của hai trăm năm. Nếu bạn cần một người canh, ta sẽ canh."',y:'Mời Tharn',n:'Cúi chào và đi tiếp',yt:'Tharn nhổ rễ lên khỏi bùn, chậm rãi. "Hai trăm năm đứng một chỗ. Đi bộ một chút cũng hay."',nt:'Tharn cắm rễ lại. Mặt hồ phẳng như gương khi bạn đi khuất.'},
-teo:{w:9,text:'Trước bức tường thành, Teodric ngồi giữa chồng nhật ký đã cũ. Ông không ngẩng đầu. "Ta đã đọc hết những gì bạn để lại trên đường. Luật cũ của vương quốc nói rằng một lỗi có thể được sửa bằng cách đi tiếp. Bạn còn đi tiếp không?"',y:'Đưa tay mời ông',n:'Để ông ở lại',yt:'Teodric khép cuốn nhật ký lại và đứng dậy. "Vậy thì cho ta mang cuốn này theo."',nt:'Teodric mỉm cười, gật đầu. "Tường thành cũng cần người đọc tên." Ông ngồi xuống lại.'}
+teo:{w:9,text:'Trước bức tường thành, Teodric ngồi giữa chồng nhật ký đã cũ. Ông không ngẩng đầu. "Ta đã đọc hết những gì bạn để lại trên đường. Luật cũ của vương quốc nói rằng một lỗi có thể được sửa bằng cách đi tiếp. Bạn còn đi tiếp không?"',y:'Đưa tay mời ông',n:'Để ông ở lại',yt:'Teodric khép cuốn nhật ký lại và đứng dậy. "Vậy thì cho ta mang cuốn này theo."',nt:'Teodric mỉm cười, gật đầu. "Tường thành cũng cần người đọc tên." Ông ngồi xuống lại.'},
+durin:{w:7,text:'Trên đường, bạn gặp một đoàn thợ rèn Hầm Viêm Đỏ đang kéo xe quặng. Durin đi đầu, búa vác trên vai. "Nghe nói có người dám đi qua đèo mà không ghé hầm rượu. Ta tò mò xem mặt mũi kẻ đó ra sao."',y:'Mời Durin đi cùng',n:'Để ông đi tiếp',yt:'Durin cười to, đập búa xuống đất. "Được. Nhưng lần này phải uống với ta một cốc đã."',nt:'Durin gật đầu, tiếp tục kéo xe. "Hầm lúc nào cũng mở cửa, nếu ngươi đổi ý."'},
+ossan:{w:10,text:'Một ông già đếm sao trên tường thành quay lại nhìn bạn. "Ossan. Ta từng đếm hơn bốn nghìn ngôi sao, giờ ta đếm người còn ở lại. Ngươi đi qua thành mà không ghé — ta tưởng ngươi đã quên mất đường về."',y:'Mời Ossan đi cùng',n:'Để ông đếm sao tiếp',yt:'Ossan khép sổ lại, đứng dậy. "Vậy thì cho ta mang cuốn này theo. Còn nhiều người cần được đếm."',nt:'Ossan mỉm cười, quay lại với bầu trời. "Tường thành cũng cần người đếm sao."'}
 };
 function nextScene(){
  const q=SQ.shift();if(!q)return map();
@@ -801,8 +863,8 @@ ham:'Thợ rèn Hầm Viêm Đỏ đập búa xuống bàn đá, và cả hầm 
 tinh:'Mirenthal mở sổ và ghi tên bạn bằng mực bạc. "Sao nhớ người dám hỏi." Hồi chiêu của cả đội giảm thêm 1 mỗi vòng, vì bạn đã học đọc nhịp của bóng tối.'
 };
 function allyScene(k){
- G.al=k;applyRoute();save();const r=ROUTE[k];
- app.innerHTML=`<div class="box"><h3>Liên minh: ${FAC[k]}</h3><p>${ALS[k]}</p><p><i>Con đường phía trước đã đổi: ${r[0].t}, rồi ${r[1].t}.</i></p><div class="row"><button class="pri" data-a="world">Lên đường</button></div></div>`;
+ G.al=k;applyRoute();save();
+ app.innerHTML=`<div class="box"><h3>Liên minh: ${FAC[k]}</h3><p>${ALS[k]}</p><div class="row"><button class="pri" data-a="world">Lên đường</button></div></div>`;
 }
 
 const AL={bac:['Vương Quốc Bạc','Mỗi vòng cả đội nhận khiên 6% máu tối đa. Hợp với đội phòng ngự.'],rung:['Rừng Băng Thâm','Mỗi vòng cả đội hồi 4% máu. Hợp với đội bền bỉ.'],ham:['Hầm Viêm Đỏ','Toàn đội tăng 8% sức mạnh. Hợp với đội tấn công.'],tinh:['Hiền Triết Tinh Tú','Hồi chiêu giảm thêm 1 mỗi vòng. Hợp với đội nhiều chiêu thức.']};
@@ -812,18 +874,22 @@ function allyScreen(){
 function recruit(id){G.owned.push(id);save();map()}
 
 function ending(){
- const f=G.fav;const ep=(G.mem||[]).length>=12?'<p><i>'+FINALE+'</i></p>':'';
- const t=f>=3?'🕊️ Kết cục: Dệt lại hòa bình':f<=-3?'🔥 Kết cục: Thế giới trơ trọi':'🌅 Kết cục: Ánh sáng mong manh';
- const body=f>=3?'Các vùng đất cùng cử người tới đỉnh Ngai Đen. Sợi chỉ bạn dệt suốt hành trình trở thành tấm lưới bảo vệ cả Vaelmora. Trên tường thành, tên những người đã ngã xuống được khắc lại từng chữ một.'
-  :f<=-3?'Bạn chiến thắng, nhưng không ai đến chúc mừng. Mỗi vùng đất đã học cách sống mà không cần bạn. Bạn đứng một mình trên đỉnh, và gió nghe như tiếng khóc.'
-  :'Bóng tối lùi lại nhưng chưa biến mất. Bạn và đồng đội đi về những nẻo đường khác nhau, mang theo một vết thương chưa lành hẳn. Vaelmora vẫn cần thêm những người dệt chỉ.';
- app.innerHTML=`<div class="box"><h3>${t}</h3><p>${body}</p><p>Bạn đã đưa ra ${G.hist.filter(Boolean).length} lựa chọn định hình con đường này.</p>${G.al?'<p><small>Liên minh: '+FAC[G.al]+'.</small></p>':''}${(G.missed||[]).length?'<p><small>Những người bạn không gặp trên đường: '+G.missed.map(id=>hero(id).n).join(', ')+'.</small></p>':''}
+ const th=domTh(),f=G.fav;
+ const ep=(G.mem||[]).length>=12?'<p><i>'+FINALE+'</i></p>':'';
+ const E={
+ r:{t:'🔥 Kết cục: Ngọn lửa chiến thắng',b:'Bạn đánh bại Vorkhas bằng chính con đường cậu ta đã mở: lửa và thép. Khi ngai đen sụp đổ, Caelen — người thứ năm bị bỏ quên — hiện ra từ trong bóng tối, không còn là Ma Vương mà là một cậu bé ôm chiếc cán búa gãy. Cậu ta nói, giọng khản đặc: "Ta khơi mào chiến tranh vì tin rằng chỉ có lửa mới thiêu sạch được bóng tối. Ta đã sai — nhưng ít nhất, lửa cũng soi ra được ngươi."'},
+ b:{t:'🕊️ Kết cục: Dệt lại hòa bình',b:'Các vùng đất cùng cử người tới đỉnh Ngai Đen, không phải để đánh nhau mà để dệt. Sợi chỉ bạn dệt suốt hành trình trở thành tấm lưới bảo vệ cả Vaelmora. Khi lưới chạm tới ngai, Vorkhas run rẩy — và Caelen bước ra, khóc khi thấy dân làng vẫn còn nhớ tên cậu. "Ta tưởng không ai nhớ. Hóa ra chỉ cần một người nhớ, là đủ để quay về."'},
+ p:{t:'🔮 Kết cục: Sự thật được dệt',b:'Bạn đọc hết mọi ghi chép, mở hết mọi cánh cổng bị niêm phong — và sự thật cuối cùng cũng chịu hiện ra: Vorkhas chính là Caelen, nhưng chiến tranh không phải do cậu ta muốn. Bóng tối đã nuốt cậu khi cậu đứng một mình dưới mưa, rồi nói bằng giọng của cậu suốt bao năm. Bạn đặt sợi chỉ bạc lên tay cậu và nói: "Giờ thì ngươi tự nói bằng giọng của mình đi."'},
+ g:{t:'🐉 Kết cục: Lời thề của rồng',b:'Rồng bay về từ khắp nơi, vòng trên đỉnh Ngai Đen thành một vòng tròn sáng. Ignavar cúi đầu trước bạn và kể: Caelen từng thề với rồng mẹ sẽ canh giữ thế giới, và khi lời thề vỡ, cậu đã tự biến mình thành bóng tối để gánh lấy nó thay cho mọi người. Bạn tháo sợi chỉ vàng khỏi tay mình, buộc vào sừng rồng: "Lời thề này, từ nay rồng và người cùng giữ."'}};
+ const e=E[th];
+ const favLine=f>=3?'<p><i>Lòng dân của bạn đủ cao để các vùng đất cùng nhau dệt lại tấm thảm đã rách.</i></p>':f<=-3?'<p><i>Dù chiến thắng, nhiều vùng đất vẫn chưa tha thứ cho những lựa chọn của bạn.</i></p>':'';
+ app.innerHTML=`<div class="box"><h3>${e.t}</h3><p>${e.b}</p>${favLine}<p>Bạn đã dệt: ${thLine()}.</p><p>Bạn đã đưa ra ${Object.values(G.hist||{}).filter(Boolean).length} lựa chọn định hình con đường này.</p>${G.al?'<p><small>Liên minh: '+FAC[G.al]+'.</small></p>':''}${(G.missed||[]).length?'<p><small>Những người bạn không gặp trên đường: '+G.missed.map(id=>hero(id).n).join(', ')+'.</small></p>':''}
  ${ep}<div class="row"><button class="pri" data-a="new">Hành trình mới</button><button data-a="lib">Thư viện</button><button data-a="menu">Menu</button></div></div>`;
 }
-
 function lib(){
  const own=G?G.owned:[];const mm='<div class="box"><h3>Ký ức</h3>'+((G&&G.mem||[]).map(i=>'<div class="box"><b>Mảnh '+(i+1)+'</b><p><i>'+SHARDS[i]+'</i></p></div>').join('')||'<small>Chưa có mảnh ký ức nào.</small>');
- app.innerHTML=`<div class="row"><button data-a="back">Quay lại</button></div><div class="box"><h3>Thư viện anh hùng</h3>${mm}</div><div class="box"><h3>Anh hùng</h3>${HEROES.map(h=>{const o=own.includes(h.id);
+ const tp='<div class="box"><h3>🧵 Tấm thảm Định Mệnh</h3><p>'+thLine()+'</p><p><small>Chỉ trội hiện tại: <b>'+THN[domTh()][0]+' — '+THN[domTh()][1]+'</b>. Mỗi lựa chọn trên đường dệt thêm một sợi chỉ; chỉ trội sẽ quyết định kết cục và ý nghĩa của cú lật cuối cùng.</small></p></div>';
+ app.innerHTML=`<div class="row"><button data-a="back">Quay lại</button></div><div class="box"><h3>Thư viện anh hùng</h3>${mm}${tp}</div><div class="box"><h3>Anh hùng</h3>${HEROES.map(h=>{const o=own.includes(h.id);
   return `<div class="box">${o?`<b>${h.ic} ${h.n}</b> · ${FAC[h.f]} · <span style="color:${EC[h.el]}">${h.el}</span>
   <br><small>HP ${h.hp} · ATK ${h.atk} · DEF ${h.def} · SPD ${h.spd} · Nội tại: ${PS[h.ps]}</small>
   <p><i>${h.lore}</i></p><small>${h.sk.map(s=>s.ic+' '+s.n+' ('+skDesc(s)+')').join('<br>')}</small>`
@@ -863,8 +929,8 @@ app.addEventListener('click',e=>{
   case 'world':worldMap();break;
   case 'ally':allyScene(i);break;
   case 'ev':evChoose(+i);break;
-  case 'node':worldMap(+i);break;
-  case 'stage':{const d=travelDrop();storyMap();if(d)app.insertAdjacentHTML('afterbegin',`<div class="box">${d}</div>`);break}
+  case 'node':worldMap(i);break;
+  case 'stage':{if(i)pickNode(i);const d=travelDrop();storyMap();if(d)app.insertAdjacentHTML('afterbegin',`<div class="box">${d}</div>`);break}
   case 'eqp':{const p=i.split('|');equipGear(p[0],p[1]);bagScreen();break}
   case 'ch':choose(+i);break;
   case 'branch':enterBranch();break;

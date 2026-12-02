@@ -17,6 +17,9 @@ button:disabled{opacity:.4;cursor:default}
 button.pri{background:var(--ac);border-color:var(--ac)}
 button.sel{outline:2px solid var(--gd)}
 .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.pt-ic{width:42px;height:42px;object-fit:cover;object-position:top center;border-radius:9px;vertical-align:middle;background:#1a1430}
+.pt-w{position:relative;display:inline-block;vertical-align:middle;margin-right:2px}
+.pt-ck{position:absolute;right:-5px;top:-7px;background:#ffd24a;color:#231a00;font-size:13px;line-height:18px;text-align:center;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 2px #2a2245}
 .fav{color:var(--gd)}
 .bar{height:8px;background:#2b2440;border-radius:4px;overflow:hidden;margin:4px 0}
 .bar i{display:block;height:100%}
@@ -516,7 +519,7 @@ function storyMap(){
  else h+=`<p><i>${inBr?(G.brHist[G.br]||''):G.hist[G.stage]||''}</i></p>`;
  if(!inBr&&curS().t==='Hồ Long Tĩnh'&&!G.brDone)h+=`<div class="box"><b>🌑 Rừng Tiên Đen</b><p>Phía tây thung lũng, một khu rừng đen kịt chắn ngang đường — cây cối đen như than, không một tia sáng lọt qua. Có người nói Đen Tiên ẩn trong đó, và có thứ gì đó trong rừng đang gọi tên bạn.</p><div class="row"><button data-a="branch">🌑 Rẽ vào Rừng Tiên Đen</button></div></div>`;
  h+=G.dr?`<div class="box"><b>🐉 Rồng đồng hành: ${E[G.dr.id].n}</b> · Lv${drLv(G.dr)} · <small>${E[G.dr.id].el} · ra trận cùng đội</small> <button data-a="dragon">Xem rồng</button></div>`:`<div class="box"><small>🐉 Chưa có rồng đồng hành — gặp rồng trên đường (15%/trận) rồi thuần hóa nó. <button data-a="dragon">Xem</button></small></div>`;
- h+=`<div class="box"><b>Đội hình ra trận (tối đa 4)</b><div class="row">${G.owned.map(id=>{const x=hero(id),on=G.party.includes(id);return `<button data-a="pt" data-i="${id}" class="${on?'sel pri':''}">${x.ic} ${x.n} · Lv${hlv(id)}</button>`}).join('')}</div></div>`;
+ h+=`<div class="box"><b>Đội hình ra trận (tối đa 4)</b><div class="row">${G.owned.map(id=>{const x=hero(id),on=G.party.includes(id);return `<button data-a="pt" data-i="${id}" class="${on?'sel pri':''}">${(SPRK[id]&&SPRT[SPRK[id]])?`<span class="pt-w"><img class="pt-ic" src="${SPRT[SPRK[id]]}" alt="">${on?'<b class="pt-ck">✓</b>':''}</span>`:x.ic} ${x.n} · Lv${hlv(id)}</button>`}).join('')}</div></div>`;
  h+=`<div class="row"><button class="pri" data-a="fight" ${picked&&G.party.length?'':'disabled'}>⚔️ Vào trận</button><button data-a="roster">🛡️ Tướng</button><button data-a="world">🗺️ Bản đồ</button><button data-a="lib">Thư viện</button><button data-a="menu">Menu</button></div></div>`;
  app.innerHTML=h;
 }

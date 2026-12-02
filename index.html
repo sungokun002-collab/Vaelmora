@@ -692,7 +692,7 @@ function menu(){musMood('calm');
 /* Nhánh Rừng Tiên Đen: rẽ ở vùng 6 (Hồ Long Tĩnh), 6 vùng, xong quay lại đúng stage đã rẽ */
 const BRARR=()=>G.brType==='darkelf'?DEBR:G.brType==='dragon'?DRBR:BR;
 const BRNM={forest:'🌑 Nhánh: Rừng Tiên Đen',darkelf:'🌑 Nhánh: Vùng Đen Tiên',dragon:'🐉 Mạch truyện: Long Tích'};
-function drArtCount(){return Object.keys(G.items||{}).filter(k=>k.slice(0,2)==='DR').reduce((a,k)=>a+(G.items[k]||0),0)}
+function drArtCount(){return new Set([...Object.keys(G.items||{}).filter(k=>k.slice(0,2)==='DR'),...(G.gear||[]).map(g=>g.dr).filter(Boolean)]).size}
 const curS=()=>{if(G.br!=null)return BRARR()[G.br];const nd=NODE(G.node)||CHNODES(G.stage)[0];return nd?nd.def:ST[0]};
 const curEm=()=>1+((G.br!=null?G.brFrom+G.br:G.stage))*.05;
 function branchSquad(){return BRARR()[G.br].f.slice()}
